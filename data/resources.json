@@ -1,0 +1,25 @@
+[
+  {
+    "id": "kepletgyujtemeny",
+    "kind": "formulas",
+    "title": "Képletgyűjtemény – I. rész",
+    "fileUrl": "/pdf/kepletgyujtemeny.pdf",
+    "access": "free"
+  },
+  {
+    "id": "erettsegi-2026",
+    "kind": "past-exam",
+    "title": "2026-os érettségi tétel – Természettudományok",
+    "year": 2026,
+    "fileUrl": "/pdf/erettsegi-2026.pdf",
+    "access": "free"
+  },
+  {
+    "id": "erettsegi-2025",
+    "kind": "past-exam",
+    "title": "2025-ös érettségi tétel – Természettudományok",
+    "year": 2025,
+    "fileUrl": "/pdf/erettsegi-2025.pdf",
+    "access": "free"
+  }
+]

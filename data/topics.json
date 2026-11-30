@@ -1,0 +1,50 @@
+[
+  {
+    "id": "szamtani-haladvany",
+    "code": "1.1",
+    "part": 1,
+    "position": 1,
+    "title": "Számtani haladvány",
+    "access": "free"
+  },
+  {
+    "id": "fuggvenyek-osszetetele",
+    "code": "1.2",
+    "part": 1,
+    "position": 2,
+    "title": "Függvények összetétele",
+    "access": "free"
+  },
+  {
+    "id": "exponencialis-egyenletek",
+    "code": "1.3",
+    "part": 1,
+    "position": 3,
+    "title": "Exponenciális egyenletek",
+    "access": "free"
+  },
+  {
+    "id": "valoszinuseg",
+    "code": "1.4",
+    "part": 1,
+    "position": 4,
+    "title": "Valószínűségszámítás",
+    "access": "free"
+  },
+  {
+    "id": "szakasz-hossza",
+    "code": "1.5",
+    "part": 1,
+    "position": 5,
+    "title": "Szakasz hossza és háromszög kerülete",
+    "access": "free"
+  },
+  {
+    "id": "haromszog-terulete",
+    "code": "1.6",
+    "part": 1,
+    "position": 6,
+    "title": "A háromszög területe",
+    "access": "free"
+  }
+]

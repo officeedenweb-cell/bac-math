@@ -2,26 +2,61 @@
   "name": "bac-math",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "import:legacy": "tsx scripts/import-legacy.ts",
+    "make:templates": "tsx scripts/make-templates.ts",
+    "check:template": "tsx scripts/check-template.ts",
+    "verify:templates": "tsx scripts/verify-templates.ts",
+    "test:answers": "tsx scripts/test-answers.ts",
+    "seed": "tsx --env-file=.env scripts/seed.ts",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "test:access": "tsx scripts/test-access.ts",
+    "create-admin": "tsx --env-file=.env scripts/create-admin.ts",
+    "migrate:media": "tsx --env-file=.env scripts/migrate-media.ts",
+    "test:topics": "tsx scripts/test-topics.ts"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "3.92.0",
+    "@payloadcms/email-resend": "3.92.0",
+    "@payloadcms/next": "3.92.0",
+    "@payloadcms/storage-s3": "3.92.0",
+    "@payloadcms/translations": "3.92.0",
+    "@payloadcms/ui": "3.92.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "fflate": "^0.8.3",
+    "graphql": "16.14.2",
+    "katex": "^0.19.1",
     "next": "16.4.6",
+    "payload": "3.92.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@payloadcms/db-sqlite": "3.92.0",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/katex": "^0.16.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@12.3.4"
+  "packageManager": "pnpm@12.3.4",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.23.4",
+      "onFail": "download"
+    }
+  }
 }

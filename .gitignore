@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Payload
+!.env.example
+# Uploaded files are stored in Supabase Storage (old local upload folders):
+/media
+/public/media
+# Source videos: already uploaded to Supabase Storage, too large for Git
+/documents/videok/

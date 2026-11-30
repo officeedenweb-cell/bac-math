@@ -1,3 +1,4 @@
+import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -6,6 +7,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // /probatetelek/3 → test 3, whole exam (the student can switch to single parts from there).
+  async redirects() {
+    return [{ source: "/probatetelek/:szam(\\d+)", destination: "/probatetelek/:szam/teljes", permanent: false }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
@@ -17,4 +22,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });

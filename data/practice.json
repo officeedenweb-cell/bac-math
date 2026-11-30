@@ -1,0 +1,353 @@
+[
+  {
+    "id": "gyakorlo-1-1",
+    "topicId": "szamtani-haladvany",
+    "title": "Számtani haladvány",
+    "intro": "$$a_{n}=a_{1}+\\left(n-1\\right)r$$\nn a tag sorszáma(hányadik tag), $a_{1}$ a sorozat első tagja, r az állandó különbség(ráció)",
+    "items": [
+      {
+        "id": "gyakorlo-1-1-1",
+        "prompt": "$a_{1}=-7,\\ r=5\\quad a_{3}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-2",
+        "prompt": "$a_{1}=-2,\\ r=-5\\quad a_{4}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-3",
+        "prompt": "$a_{1}=\\frac{2}{3},\\ r=-1\\quad a_{5}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-4",
+        "prompt": "$a_{1}=3,\\quad a_{4}=9$      $r=?\\quad$"
+      },
+      {
+        "id": "gyakorlo-1-1-5",
+        "prompt": "$a_{1}=-3,\\quad a_{2}=9$      $r=?\\quad$"
+      },
+      {
+        "id": "gyakorlo-1-1-6",
+        "prompt": "$a_{4}=-2,\\ a_{5}=1\\quad r=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-7",
+        "prompt": "$a_{3}=-7,\\ a_{6}=-2\\quad a_{1}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-8",
+        "prompt": "$a_{3}=6,\\ a_{7}=8\\quad a_{1}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-9",
+        "prompt": "$a_{1}=9,\\quad a_{5}=13\\quad {\\quad a}_{6}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-10",
+        "prompt": "$a_{3}=8,\\quad a_{4}=15\\quad {\\quad a}_{1}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-11",
+        "prompt": "$a_{3}=6,\\ a_{6}=-2\\quad a_{4}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-12",
+        "prompt": "$a_{2}=6,\\quad a_{3}=1\\quad a_{5}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-13",
+        "prompt": "$a_{3}=10,\\quad a_{8}=0\\quad r=?,\\ a_{1}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-14",
+        "prompt": "$a_{3}=-2,\\quad a_{4}=-5\\quad a_{10}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-15",
+        "prompt": "$a_{1}+a_{5}=8,\\quad a_{7}=12\\quad {\\quad a}_{1}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-16",
+        "prompt": "$a_{3}-a_{4}=-8,\\quad a_{5}=15\\quad {\\quad a}_{1}=?$"
+      },
+      {
+        "id": "gyakorlo-1-1-17",
+        "prompt": "$a_{1}=-9$, $\\ r=5\\quad ,\\quad a_{n}=\\ 36,\\quad n=?\\quad$"
+      },
+      {
+        "id": "gyakorlo-1-1-18",
+        "prompt": "$a_{1}=9$, $\\ r=-5\\quad ,\\quad a_{n}=\\ -51,\\quad n=?\\quad$"
+      },
+      {
+        "id": "gyakorlo-1-1-19",
+        "prompt": "$a_{1}=2$, $\\ r=-2\\quad ,\\quad a_{n}=\\ -4050,\\quad n=?\\quad$"
+      },
+      {
+        "id": "gyakorlo-1-1-20",
+        "prompt": "$a_{1}=3$, $\\ r=-5\\quad ,\\quad a_{n}=-92,\\quad n=?\\quad$"
+      }
+    ],
+    "access": "free"
+  },
+  {
+    "id": "gyakorlo-1-2",
+    "topicId": "fuggvenyek-osszetetele",
+    "title": "Függvények összetétele",
+    "intro": "$$g:A\\to B,f\\ :B\\to C\\quad f\\circ g:\\ A\\to C$$\n$$\\ \\left(f\\circ g\\right)\\left(x\\right)=f(g\\left(x\\right))$$",
+    "items": [
+      {
+        "id": "gyakorlo-1-2-1",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=x+1,\\quad \\left(f\\circ f\\right)\\left(2\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-2",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=2x-3,\\quad \\left(f\\circ f\\right)\\left(-1\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-3",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=-x+2,\\quad \\left(f\\circ f\\right)\\left(1\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-4",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=-2x+1,\\quad \\left(f\\circ f\\right)\\left(0\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-5",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=2x+3,\\quad \\left(f\\circ f\\right)\\left(-2\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-6",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=2x-1,\\quad \\left(f\\circ f\\right)\\left(-3\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-7",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=x-1,\\quad \\left(f\\circ f\\right)\\left(x\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-8",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=3x+1,\\quad \\left(f\\circ f\\right)\\left(x\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-9",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=x-2,\\quad \\left(f\\circ f\\circ f\\right)\\left(1\\right)=?$"
+      },
+      {
+        "id": "gyakorlo-1-2-10",
+        "prompt": "$f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=-x+1,\\quad \\left(f\\circ f\\circ f\\right)\\left(-1\\right)=?$"
+      }
+    ],
+    "access": "free"
+  },
+  {
+    "id": "gyakorlo-1-3",
+    "topicId": "exponencialis-egyenletek",
+    "title": "Exponenciális egyenletek",
+    "items": [
+      {
+        "id": "gyakorlo-1-3-1",
+        "prompt": "${16}^{x}-5\\cdot 4^{x}+4=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-2",
+        "prompt": "$5\\cdot {25}^{x}-26\\cdot 5^{x}+5=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-3",
+        "prompt": "${25}^{x}-26\\cdot 5^{x}+25=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-4",
+        "prompt": "${2\\cdot 16}^{x}-9\\cdot 4^{x}+4=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-5",
+        "prompt": "$9^{x}-12\\cdot 3^{x}+27=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-6",
+        "prompt": "$2^{x+2}+2^{1-x}=9$"
+      },
+      {
+        "id": "gyakorlo-1-3-7",
+        "prompt": "$4^{x+1}-5\\cdot 2^{x+1}+4=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-8",
+        "prompt": "${3\\cdot 9}^{x}-28\\cdot 3^{x}+9=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-9",
+        "prompt": "$3^{x}+3^{-x}-2=0$"
+      },
+      {
+        "id": "gyakorlo-1-3-10",
+        "prompt": "$5^{x+1}+5^{1-x}=26$"
+      }
+    ],
+    "access": "free"
+  },
+  {
+    "id": "gyakorlo-1-4",
+    "topicId": "valoszinuseg",
+    "title": "Valószínűségszámítás",
+    "items": [
+      {
+        "id": "gyakorlo-1-4-1",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a kétjegyű természetes számok halmazából, az osztható legyen 23-al?"
+      },
+      {
+        "id": "gyakorlo-1-4-2",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a kétjegyű természetes számok halmazából, a számjegyeinek összege 6 legyen?"
+      },
+      {
+        "id": "gyakorlo-1-4-3",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a kétjegyű természetes számok halmazából, az négyzetszám legyen?"
+      },
+      {
+        "id": "gyakorlo-1-4-4",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a háromjegyű természetes számok halmazából, az osztható legyen 5-tel, de 10-el nem ?"
+      },
+      {
+        "id": "gyakorlo-1-4-5",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a háromjegyű természetes számok halmazából, az teljes köb legyen?"
+      },
+      {
+        "id": "gyakorlo-1-4-6",
+        "prompt": "Adott  $A=\\left\\{2,4,6\\right\\}$ halmaz esetén, mennyi a valószínűsége annak, hogy kiválasztva egy számot azon kétjegyű számok közül, amelyeknek számjegyei az A halmazból vannak, az 50-nél kisebb legyen?"
+      },
+      {
+        "id": "gyakorlo-1-4-7",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a háromjegyű természetes számok halmazából, annak pontosan két számjegye 1-el egyenlő legyen?"
+      },
+      {
+        "id": "gyakorlo-1-4-8",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a kétjegyű természetes számok halmazából, az kisebb legyen mint 60 és osztható legyen 5-tel?"
+      },
+      {
+        "id": "gyakorlo-1-4-9",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a kétjegyű természetes számok halmazából, az prímszám legyen?"
+      },
+      {
+        "id": "gyakorlo-1-4-10",
+        "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egy számot a kétjegyű természetes számok halmazából, az osztható legyen 11-el?"
+      }
+    ],
+    "access": "free"
+  },
+  {
+    "id": "gyakorlo-1-5",
+    "topicId": "szakasz-hossza",
+    "title": "Szakasz hossza és háromszög kerülete",
+    "items": [
+      {
+        "id": "gyakorlo-1-5-1",
+        "prompt": "Adott az A(-3, 2) és B(5, -4) pont. Számítsd ki az AB szakasz hosszát!",
+        "answer": "AB = 10",
+        "solution": "AB = √[(5 - (-3))² + (-4 - 2)²] = √[8² + (-6)²] = √[64 + 36] = √100 = 10."
+      },
+      {
+        "id": "gyakorlo-1-5-2",
+        "prompt": "Adott az A(2, 6) és B(-4, -2) pont. Számítsd ki az AB szakasz hosszát!",
+        "answer": "AB = 10",
+        "solution": "AB = √[(-4 - 2)² + (-2 - 6)²] = √[(-6)² + (-8)²] = √[36 + 64] = √100 = 10."
+      },
+      {
+        "id": "gyakorlo-1-5-3",
+        "prompt": "Adott az A(-1, -5) és B(4, 7) pont. Számítsd ki az AB szakasz hosszát!",
+        "answer": "AB = 13",
+        "solution": "AB = √[(4 - (-1))² + (7 - (-5))²] = √[5² + 12²] = √[25 + 144] = √169 = 13."
+      },
+      {
+        "id": "gyakorlo-1-5-4",
+        "prompt": "Adott az A(6, -3) és B(-2, 3) pont. Számítsd ki az AB szakasz hosszát!",
+        "answer": "AB = 10",
+        "solution": "AB = √[(-2 - 6)² + (3 - (-3))²] = √[(-8)² + 6²] = √[64 + 36] = √100 = 10."
+      },
+      {
+        "id": "gyakorlo-1-5-5",
+        "prompt": "Adott az A(0, 4) és B(-8, -2) pont. Számítsd ki az AB szakasz hosszát!",
+        "answer": "AB = 10",
+        "solution": "AB = √[(-8 - 0)² + (-2 - 4)²] = √[(-8)² + (-6)²] = √[64 + 36] = √100 = 10."
+      },
+      {
+        "id": "gyakorlo-1-5-6",
+        "prompt": "Adott az A(-4, 1), B(2, -7) és C(2, 9) pont. Számítsd ki az ABC háromszög kerületét!",
+        "answer": "K = 36",
+        "solution": "AB = √[(2 - (-4))² + (-7 - 1)²] = √[6² + (-8)²] = √100 = 10\nAC = √[(2 - (-4))² + (9 - 1)²] = √[6² + 8²] = √100 = 10\nBC = √[(2 - 2)² + (9 - (-7))²] = √[0² + 16²] = √256 = 16\nKerület: K = AB + AC + BC = 10 + 10 + 16 = 36."
+      },
+      {
+        "id": "gyakorlo-1-5-7",
+        "prompt": "Adott az A(-5, -2), B(3, -8) és C(3, 4) pont. Számítsd ki az ABC háromszög kerületét!",
+        "answer": "K = 32",
+        "solution": "AB = √[(3 - (-5))² + (-8 - (-2))²] = √[8² + (-6)²] = √100 = 10\nAC = √[(3 - (-5))² + (4 - (-2))²] = √[8² + 6²] = √100 = 10\nBC = √[(3 - 3)² + (4 - (-8))²] = √[0² + 12²] = √144 = 12\nKerület: K = AB + AC + BC = 10 + 10 + 12 = 32."
+      },
+      {
+        "id": "gyakorlo-1-5-8",
+        "prompt": "Adott az A(-6, 0), B(0, -8) és C(6, 0) pont. Igazold, hogy az ABC háromszög egyenlő szárú!",
+        "answer": "Igazolva (AB = BC = 10)",
+        "solution": "AB = √[(0 - (-6))² + (-8 - 0)²] = √[6² + (-8)²] = √100 = 10\nBC = √[(6 - 0)² + (0 - (-8))²] = √[6² + 8²] = √100 = 10\nCA = √[(-6 - 6)² + (0 - 0)²] = √[(-12)² + 0] = 12\nMivel AB = BC = 10, az ABC háromszög egyenlő szárú (az AC az alapja)."
+      },
+      {
+        "id": "gyakorlo-1-5-9",
+        "prompt": "Adott az A(-3, 0), B(3, 0) és C(0, 3√3) pont. Igazold, hogy az ABC háromszög egyenlő oldalú",
+        "answer": "Igazolva (AB = BC = CA = 6)",
+        "solution": "AB = √[(3 - (-3))² + (0 - 0)²] = √[6²] = 6\nBC = √[(0 - 3)² + (3√3 - 0)²] = √[(-3)² + 27] = √[9 + 27] = √36 = 6\nCA = √[(-3 - 0)² + (0 - 3√3)²] = √[(-3)² + 27] = √[9 + 27] = √36 = 6\nMivel AB = BC = CA = 6, az ABC háromszög egyenlő oldalú (szabályos)."
+      },
+      {
+        "id": "gyakorlo-1-5-10",
+        "prompt": "Adott az A(-2, 1), B(4, 1) és C(1, 5) pont. Igazold, hogy az ABC háromszög egyenlő szárú, majd számítsd ki a kerületét!",
+        "answer": "Igazolva (AC = BC = 5), K = 16",
+        "solution": "AB = √[(4 - (-2))² + (1 - 1)²] = √[6² + 0] = 6\nAC = √[(1 - (-2))² + (5 - 1)²] = √[3² + 4²] = √[9 + 16] = √25 = 5\nBC = √[(1 - 4)² + (5 - 1)²] = √[(-3)² + 4²] = √[9 + 16] = √25 = 5\nMivel AC = BC = 5, a háromszög egyenlő szárú.\nKerület: K = AB + AC + BC = 6 + 5 + 5 = 16."
+      }
+    ],
+    "access": "free"
+  },
+  {
+    "id": "gyakorlo-1-6",
+    "topicId": "haromszog-terulete",
+    "title": "A háromszög területe",
+    "intro": "Gyakorló feladatsor  T = (a · b · sin C) / 2 képlet használatához",
+    "items": [
+      {
+        "id": "gyakorlo-1-6-1",
+        "prompt": "Az ABC háromszögben a = 6 cm, b = 10 cm és a C csúcsnál lévő szög C ∡ = 30°. Számítsd ki a háromszög területét!"
+      },
+      {
+        "id": "gyakorlo-1-6-2",
+        "prompt": "Az ABC háromszögben b = 8 cm, c = 12 cm és az A csúcsnál lévő szög A ∡ = 150°. Mekkora a háromszög területe?"
+      },
+      {
+        "id": "gyakorlo-1-6-3",
+        "prompt": "Egy egyenlő szárú háromszög szárai a = b = 8 cm hosszúak, a szárak által bezárt szög 60°. Számítsd ki a háromszög területét!"
+      },
+      {
+        "id": "gyakorlo-1-6-4",
+        "prompt": "Az ABC háromszögben a = 5 cm, b = 12 cm és C ∡ = 90°. Számítsd ki a területet."
+      },
+      {
+        "id": "gyakorlo-1-6-5",
+        "prompt": "Egy ABC háromszög területe T = 15 cm². Tudjuk, hogy az a = 6 cm és a C csúcsnál lévő szög C ∡ = 45°. Mekkora a b oldal hossza?"
+      },
+      {
+        "id": "gyakorlo-1-6-6",
+        "prompt": "Az ABC háromszög területe T = 18√3 cm², a b oldal hossza 8 cm, az általuk bezárt szög pedig A ∡ = 60°. Számítsd ki a c oldal hosszát!"
+      },
+      {
+        "id": "gyakorlo-1-6-7",
+        "prompt": "Az ABC háromszögben a = 7 cm, b = 10 cm és a háromszög területe T = 17,5 cm².\na) Számítsd ki sin C értékét!\nb) Hány fokos a C szög, ha tudjuk, hogy hegyesszög?"
+      },
+      {
+        "id": "gyakorlo-1-6-8",
+        "prompt": "Egy háromszög két oldala b = 4 cm és c = 9 cm. A háromszög területe T = 9√3 cm². Határozd meg az A hegyesszög mértékét fokokban!"
+      },
+      {
+        "id": "gyakorlo-1-6-9",
+        "prompt": "Az ABC háromszögben a = 6 cm, b = 8 cm és a terület T = 12 cm².\na) Számítsd ki sin C értékét!\nb) Milyen értékeket vehet fel a C szög? (Adj meg egy hegyesszögű és egy tompaszögű megoldást is!)"
+      },
+      {
+        "id": "gyakorlo-1-6-10",
+        "prompt": "Egy háromszög két oldalának aránya a : b = 2 : 3, a közrezárt szögük C ∡ = 30°. Tudva, hogy a háromszög területe T = 24 cm², számítsd ki az a és b oldalak hosszát!"
+      }
+    ],
+    "access": "free"
+  }
+]
