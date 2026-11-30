@@ -12,7 +12,7 @@ const subscribeNoop = () => () => {};
 const clientSeed = () => (seed ||= Date.now());
 const useShuffleSeed = () => useSyncExternalStore(subscribeNoop, clientSeed, () => 0);
 
-/** Practice exercises: shown as a list; where the teacher gave a solution, it opens on click. Order is shuffled per visit. */
+/** Practice exercises: shown as a list; where the teacher gave the result and/or the derivation, they open on click. Order is shuffled per visit. */
 export function PracticeList({
   items,
   meta,
@@ -68,7 +68,7 @@ export function PracticeList({
                       <div id={`sol-${item.id}`} className="mt-2 rounded-xl bg-paper p-4">
                         {item.answer && (
                           <p>
-                            <span className="text-sm font-semibold text-muted">Válasz: </span>
+                            <span className="text-sm font-semibold text-muted">Eredmény: </span>
                             <span className="font-semibold text-navy-800">
                               <MathText text={item.answer} />
                             </span>
@@ -76,7 +76,7 @@ export function PracticeList({
                         )}
                         {item.solution && (
                           <div className={item.answer ? "mt-3 border-t border-line pt-3" : ""}>
-                            <p className="text-sm font-semibold text-muted">Megoldás</p>
+                            <p className="text-sm font-semibold text-muted">Levezetés</p>
                             <p className="mt-1 text-ink">
                               <MathText text={item.solution} />
                             </p>

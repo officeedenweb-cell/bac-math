@@ -116,8 +116,13 @@ export interface TestItem {
   solution?: RichText;
   /** The teacher's note to the student about this item. */
   hint?: RichText;
-  /** "proof": an "Igazold, hogy…" item – the student writes the derivation and assesses it against the solution. */
-  kind?: "proof";
+  /**
+   * "choice": multiple choice – `answers[0]` is the right option, `distractors` the three wrong ones.
+   * "proof": an "Igazold, hogy…" item – the student writes the derivation and assesses it against the solution.
+   * Missing: the student types the result (checked by lib/answers/check).
+   */
+  kind?: "choice" | "proof";
+  distractors?: RichText[];
   /** Solution video (local .mp4 / media URL). */
   videoUrl?: string;
 }

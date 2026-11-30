@@ -1,0 +1,600 @@
+{
+ "quiz": {
+  "topic": {
+   "code": "1.0",
+   "title": "Számtani haladvány"
+  },
+  "title": "Számtani haladvány",
+  "questions": [
+   {
+    "prompt": "$a_{1}=-5,\\ r=4,\\ a_{3}=?$",
+    "hint": "",
+    "correct": "$3$",
+    "wrong": [
+     "$-3$",
+     "$7$",
+     "$-7$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{1}=-\\frac{2}{5},\\ r=-1,\\ a_{4}=?$",
+    "hint": "",
+    "correct": "$-\\frac{17}{5}$",
+    "wrong": [
+     "$\\frac{17}{5}$",
+     "$-\\frac{13}{5}$",
+     "$\\frac{13}{5}$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{1}=-5,\\ a_{2}=3,\\quad r=?$",
+    "hint": "",
+    "correct": "$8$",
+    "wrong": [
+     "$2$",
+     "$-2$",
+     "$-8$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{1}=5,\\quad a_{3}=-4,\\quad r=?$",
+    "hint": "",
+    "correct": "$-\\frac{9}{2}$",
+    "wrong": [
+     "$\\frac{11}{2}$",
+     "$-\\frac{11}{2}$",
+     "$\\frac{9}{2}$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{4}=7,\\quad r=2,\\quad a_{1}=?$",
+    "hint": "",
+    "correct": "$1$",
+    "wrong": [
+     "$0$",
+     "$-1$",
+     "$-2$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{5}=-3,\\quad r=-2,\\quad a_{1}=?$",
+    "hint": "",
+    "correct": "$5$",
+    "wrong": [
+     "$4$",
+     "$3$",
+     "$2$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{4}=7,\\quad a_{7}=16,\\ a_{1}=?$",
+    "hint": "",
+    "correct": "$-2$",
+    "wrong": [
+     "$2$",
+     "$-3$",
+     "$3$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{6}=-2,\\quad a_{7}=16,\\ a_{1}=?$",
+    "hint": "",
+    "correct": "$-92$",
+    "wrong": [
+     "$92$",
+     "$-18$",
+     "$18$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{6}=-2,\\quad a_{10}=2,\\quad r=?$",
+    "hint": "",
+    "correct": "$1$",
+    "wrong": [
+     "$-1$",
+     "$7$",
+     "$-7$"
+    ],
+    "solution": ""
+   },
+   {
+    "prompt": "$a_{1}+a_{7}=22,\\ a_{2}-a_{8}=-18,\\ a_{1}=?$",
+    "hint": "",
+    "correct": "$2$",
+    "wrong": [
+     "$3$",
+     "$-2$",
+     "$-3$"
+    ],
+    "solution": ""
+   }
+  ]
+ },
+ "practice": {
+  "topic": {
+   "code": "1.8",
+   "title": "Szakasz hossza és háromszög kerülete"
+  },
+  "title": "Szakasz hossza és háromszög kerülete",
+  "intro": "",
+  "items": [
+   {
+    "prompt": "Adott az A(-3, 2) és B(5, -4) pont. Számítsd ki az AB szakasz hosszát!",
+    "hint": "",
+    "answer": "AB = 10",
+    "solution": "AB = √[(5 - (-3))² + (-4 - 2)²] = √[8² + (-6)²] = √[64 + 36] = √100 = 10."
+   },
+   {
+    "prompt": "Adott az A(2, 6) és B(-4, -2) pont. Számítsd ki az AB szakasz hosszát!",
+    "hint": "",
+    "answer": "AB = 10",
+    "solution": "AB = √[(-4 - 2)² + (-2 - 6)²] = √[(-6)² + (-8)²] = √[36 + 64] = √100 = 10."
+   },
+   {
+    "prompt": "Adott az A(-1, -5) és B(4, 7) pont. Számítsd ki az AB szakasz hosszát!",
+    "hint": "",
+    "answer": "AB = 13",
+    "solution": "AB = √[(4 - (-1))² + (7 - (-5))²] = √[5² + 12²] = √[25 + 144] = √169 = 13."
+   },
+   {
+    "prompt": "Adott az A(6, -3) és B(-2, 3) pont. Számítsd ki az AB szakasz hosszát!",
+    "hint": "",
+    "answer": "AB = 10",
+    "solution": "AB = √[(-2 - 6)² + (3 - (-3))²] = √[(-8)² + 6²] = √[64 + 36] = √100 = 10."
+   },
+   {
+    "prompt": "Adott az A(0, 4) és B(-8, -2) pont. Számítsd ki az AB szakasz hosszát!",
+    "hint": "",
+    "answer": "AB = 10",
+    "solution": "AB = √[(-8 - 0)² + (-2 - 4)²] = √[(-8)² + (-6)²] = √[64 + 36] = √100 = 10."
+   },
+   {
+    "prompt": "Adott az A(-4, 1), B(2, -7) és C(2, 9) pont. Számítsd ki az ABC háromszög kerületét!",
+    "hint": "",
+    "answer": "K = 36",
+    "solution": "AB = √[(2 - (-4))² + (-7 - 1)²] = √[6² + (-8)²] = √100 = 10\nAC = √[(2 - (-4))² + (9 - 1)²] = √[6² + 8²] = √100 = 10\nBC = √[(2 - 2)² + (9 - (-7))²] = √[0² + 16²] = √256 = 16\nKerület: K = AB + AC + BC = 10 + 10 + 16 = 36."
+   },
+   {
+    "prompt": "Adott az A(-5, -2), B(3, -8) és C(3, 4) pont. Számítsd ki az ABC háromszög kerületét!",
+    "hint": "",
+    "answer": "K = 32",
+    "solution": "AB = √[(3 - (-5))² + (-8 - (-2))²] = √[8² + (-6)²] = √100 = 10\nAC = √[(3 - (-5))² + (4 - (-2))²] = √[8² + 6²] = √100 = 10\nBC = √[(3 - 3)² + (4 - (-8))²] = √[0² + 12²] = √144 = 12\nKerület: K = AB + AC + BC = 10 + 10 + 12 = 32."
+   },
+   {
+    "prompt": "Adott az A(-6, 0), B(0, -8) és C(6, 0) pont. Igazold, hogy az ABC háromszög egyenlő szárú!",
+    "hint": "",
+    "answer": "Igazolva (AB = BC = 10)",
+    "solution": "AB = √[(0 - (-6))² + (-8 - 0)²] = √[6² + (-8)²] = √100 = 10\nBC = √[(6 - 0)² + (0 - (-8))²] = √[6² + 8²] = √100 = 10\nCA = √[(-6 - 6)² + (0 - 0)²] = √[(-12)² + 0] = 12\nMivel AB = BC = 10, az ABC háromszög egyenlő szárú (az AC az alapja)."
+   },
+   {
+    "prompt": "Adott az A(-3, 0), B(3, 0) és C(0, 3√3) pont. Igazold, hogy az ABC háromszög egyenlő oldalú",
+    "hint": "",
+    "answer": "Igazolva (AB = BC = CA = 6)",
+    "solution": "AB = √[(3 - (-3))² + (0 - 0)²] = √[6²] = 6\nBC = √[(0 - 3)² + (3√3 - 0)²] = √[(-3)² + 27] = √[9 + 27] = √36 = 6\nCA = √[(-3 - 0)² + (0 - 3√3)²] = √[(-3)² + 27] = √[9 + 27] = √36 = 6\nMivel AB = BC = CA = 6, az ABC háromszög egyenlő oldalú (szabályos)."
+   },
+   {
+    "prompt": "Adott az A(-2, 1), B(4, 1) és C(1, 5) pont. Igazold, hogy az ABC háromszög egyenlő szárú, majd számítsd ki a kerületét!",
+    "hint": "",
+    "answer": "Igazolva (AC = BC = 5), K = 16",
+    "solution": "AB = √[(4 - (-2))² + (1 - 1)²] = √[6² + 0] = 6\nAC = √[(1 - (-2))² + (5 - 1)²] = √[3² + 4²] = √[9 + 16] = √25 = 5\nBC = √[(1 - 4)² + (5 - 1)²] = √[(-3)² + 4²] = √[9 + 16] = √25 = 5\nMivel AC = BC = 5, a háromszög egyenlő szárú.\nKerület: K = AB + AC + BC = 6 + 5 + 5 = 16."
+   }
+  ]
+ },
+ "tests": [
+  {
+   "number": 2,
+   "part": 1,
+   "title": "2. próbatétel",
+   "rows": [
+    {
+     "label": "1",
+     "intro": "",
+     "prompt": "Az ${\\left(a_{n}\\right)}_{n\\in \\mathbb{N}^{*}}$ számtani haladványban $a_{1}=-7,\\ r=5$. Számítsd ki az első 10 tag összegét.",
+     "hint": "",
+     "topic": "1.1",
+     "answers": [
+      "$155$"
+     ],
+     "distractors": [
+      "$140$",
+      "$175$",
+      "$130$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "2",
+     "intro": "",
+     "prompt": "Adott az $f:\\mathbb{R}\\to \\mathbb{R},\\ f\\left(x\\right)=\\left(a+2\\right)x-3$ függvény, az a valós szám. Határozd meg az a valós szám értékét, ha az A(-1, 1) pont rajta van a függvény grafikus képén.",
+     "hint": "",
+     "topic": "1.3",
+     "answers": [
+      "$-6$"
+     ],
+     "distractors": [
+      "$2$",
+      "$-4$",
+      "$4$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "3",
+     "intro": "",
+     "prompt": "Oldd meg a valós számok halmazán a ${\\quad 3}^{x^{2}+2}={\\left(\\frac{1}{9}\\right)}^{x-5}$ egyenletet.",
+     "hint": "",
+     "topic": "1.5",
+     "answers": [
+      "$x_{1}=2,\\ x_{2}=-4$"
+     ],
+     "distractors": [
+      "$x = 1$",
+      "$x = -1$",
+      "nincs megoldás"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "4",
+     "intro": "",
+     "prompt": "Mennyi a valószínűsége annak, hogy kiválasztva egyet a háromjegyű természetes számok halmazából, annak számjegyei prímszámok legyenek?",
+     "hint": "",
+     "topic": "1.7",
+     "answers": [
+      "$\\frac{16}{225}$"
+     ],
+     "distractors": [
+      "$\\frac{12}{225}$",
+      "$\\frac{3}{100}$",
+      "$\\frac{8}{225}$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "5",
+     "intro": "",
+     "prompt": "Az $xOy$ derékszögű koordinátarendszerben adottak az $A\\left(3,\\ -2\\right),\\ B\\left(4,\\ 6\\right),\\ C\\left(0,\\ -2\\right)$ pontok. Számítsd ki az ABC háromszög A pontjából húzott oldalfelezőjének hosszát.",
+     "hint": "",
+     "topic": "1.9",
+     "answers": [
+      "$\\sqrt{17}$"
+     ],
+     "distractors": [
+      "$5$",
+      "$4$",
+      "$\\sqrt{26}$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "6",
+     "intro": "",
+     "prompt": "Ha $E\\left(x\\right)=\\sin x\\cdot \\left(\\cos x-\\sin x\\right)-2\\cos \\frac{x}{2},\\ \\text{ számítsd}\\ ki\\ E\\left(\\frac{\\pi}{3}\\right)-t.$",
+     "hint": "",
+     "topic": "2.1",
+     "answers": [
+      "$\\frac{-3\\sqrt{3}-3}{4}$"
+     ],
+     "distractors": [
+      "$\\frac{\\sqrt{3}-6}{4}$",
+      "$\\frac{\\sqrt{3}-4}{4}$",
+      "$\\frac{3-2\\sqrt{3}}{4}$"
+     ],
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "number": 1,
+   "part": 2,
+   "title": "1. próbatétel",
+   "rows": [
+    {
+     "label": "1. a)",
+     "intro": "Adott az $A(x)\\ =\\ \\left(\\begin{matrix}2x\\ +\\ 1 & 0 & 1\\\\2x\\ -\\ 1 & 1 & 1\\\\1 & -1 & 2\\end{matrix}\\right)$ mátrix, ahol x ∈ ℝ.",
+     "prompt": "Számítsd ki az A(x) mátrix determinánsát!",
+     "hint": "",
+     "topic": "2.2",
+     "answers": [
+      "$4x + 3$"
+     ],
+     "distractors": [
+      "$4x - 3$",
+      "$2x + 3$",
+      "$4x + 1$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "1. b)",
+     "intro": "",
+     "prompt": "Ha az A(-1) mátrix inverze a B mátrix, akkor B =",
+     "hint": "",
+     "topic": "2.3",
+     "answers": [
+      "B = $\\left(\\begin{matrix}-3 & 1 & 1\\\\-7 & 3 & 2\\\\-2 & 1 & 1\\end{matrix}\\right)$"
+     ],
+     "distractors": [
+      "B = $\\left(\\begin{matrix}-3 & 1 & 1\\\\7 & -3 & -2\\\\-1 & 1 & 1\\end{matrix}\\right)$",
+      "B = $\\left(\\begin{matrix}3 & -1 & -1\\\\7 & -3 & -2\\\\2 & -1 & -1\\end{matrix}\\right)$",
+      "B = $\\left(\\begin{matrix}-3 & -7 & -2\\\\1 & 3 & 1\\\\1 & 2 & 1\\end{matrix}\\right)$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "1. c)",
+     "intro": "",
+     "prompt": "A det(A(x)) + det(A(x²)) = 5 egyenlet valós megoldása:",
+     "hint": "",
+     "topic": "2.4",
+     "answers": [
+      "$-\\frac{1}{2}$"
+     ],
+     "distractors": [
+      "$\\frac{1}{2}$",
+      "$-1$",
+      "$-\\frac{1}{4}$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "2. a)",
+     "intro": "A valós számok halmazán értelmezzük az $x\\ *\\ y\\ =\\ \\frac{-(2x\\ -\\ 1)(2y\\ -\\ 1)\\ +\\ 1}{2}$ asszociatív műveletet.",
+     "prompt": "Számítsd ki: $\\frac{1}{2}$ * $(-\\frac{1}{2})\\ =$",
+     "hint": "",
+     "topic": "2.5",
+     "answers": [
+      "$\\frac{1}{2}$"
+     ],
+     "distractors": [
+      "$-\\frac{1}{2}$",
+      "$0$",
+      "$\\frac{3}{2}$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "2. b)",
+     "intro": "",
+     "prompt": "Mennyi az x valós szám értéke, ha (x - 1) * (-1) = x + 4 ?",
+     "hint": "",
+     "topic": "2.6",
+     "answers": [
+      "$x = 4$"
+     ],
+     "distractors": [
+      "$x = -4$",
+      "$x = -2$",
+      "$x = 2$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "2. c)",
+     "intro": "",
+     "prompt": "Számítsd ki: $-\\frac{1}{2026}$ * $(-\\frac{1}{2025})$ * $(-\\frac{1}{2024})$ * ... * $\\frac{1}{2026}\\ =$",
+     "hint": "",
+     "topic": "2.7",
+     "answers": [
+      "$\\frac{1}{2}$"
+     ],
+     "distractors": [
+      "$-\\frac{1}{2}$",
+      "$0$",
+      "$1$"
+     ],
+     "solution": ""
+    }
+   ]
+  },
+  {
+   "number": 1,
+   "part": 3,
+   "title": "1. próbatétel",
+   "rows": [
+    {
+     "label": "1. a)",
+     "intro": "Adott az f : (-1, +∞) → ℝ, $f(x)\\ =\\ \\frac{e^{x}}{x\\ +\\ 1}$ függvény.",
+     "prompt": "Számítsd ki a függvény deriváltját!",
+     "hint": "",
+     "topic": "2.8",
+     "answers": [
+      "$f'(x)\\ =\\ \\frac{xe^{x}}{{(x\\ +\\ 1)}^{2}}$"
+     ],
+     "distractors": [
+      "$f'(x)\\ =\\ \\frac{(x\\ +\\ 2)e^{x}}{{(x\\ +\\ 1)}^{2}}$",
+      "$f'(x)\\ =\\ \\frac{xe^{x}}{x\\ +\\ 1}$",
+      "$f'(x)\\ =\\ e^{x}$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "1. b)",
+     "intro": "",
+     "prompt": "Írd fel az x = 0 abszcisszájú pontba húzott érintő egyenletét!",
+     "hint": "",
+     "topic": "2.9",
+     "answers": [
+      "$y = 1$"
+     ],
+     "distractors": [
+      "$y = x + 1$",
+      "$y = 0$",
+      "$y = 2x + 1$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "1. c)",
+     "intro": "",
+     "prompt": "Melyik egyenlőtlenség helyes minden x ∈ (-1, +∞) esetén?",
+     "hint": "",
+     "topic": "3.0",
+     "answers": [
+      "$e^{x}\\ -\\ x\\ \\ge \\ 1$"
+     ],
+     "distractors": [
+      "$e^{x}\\ -\\ x\\ \\le \\ 1$",
+      "$e^{x}\\ +\\ x\\ \\ge \\ 1$",
+      "$e^{x}\\ -\\ x\\ \\ge \\ 0$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "2. a)",
+     "intro": "Adott az f : ℝ → ℝ, $f(x)\\ =\\ 2xe^{x^{2}\\ -\\ 1}$ függvény.",
+     "prompt": "Számítsd ki az $∫\\ f(x)\\ \\cdot \\ e^{-x^{2}}\\ dx$ határozatlan integrált!",
+     "hint": "",
+     "topic": "3.1",
+     "answers": [
+      "$\\frac{x^{2}}{e}\\ +\\ C$"
+     ],
+     "distractors": [
+      "$\\frac{2x^{2}}{e}\\ +\\ C$",
+      "$ex^{2}\\ +\\ C$",
+      "$\\frac{x^{2}}{e}$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "2. b)",
+     "intro": "",
+     "prompt": "Határozd meg az f függvény azon primitív függvényét, amelyre teljesül, hogy F(1) = -2!",
+     "hint": "",
+     "topic": "3.2",
+     "answers": [
+      "$F(x)\\ =\\ e^{x^{2}\\ -\\ 1}\\ -\\ 3$"
+     ],
+     "distractors": [
+      "$F(x)\\ =\\ e^{x^{2}\\ -\\ 1}\\ -\\ 2$",
+      "$F(x)\\ =\\ e^{x^{2}\\ -\\ 1}\\ -\\ 1$",
+      "$F(x)\\ =\\ 2e^{x^{2}\\ -\\ 1}\\ -\\ 4$"
+     ],
+     "solution": ""
+    },
+    {
+     "label": "2. c)",
+     "intro": "",
+     "prompt": "Számítsd ki az $∫\\ f(x)\\ \\cdot \\ f'(x)\\ dx$ határozatlan integrált!",
+     "hint": "",
+     "topic": "3.3",
+     "answers": [
+      "$2x^{2}e^{2x^{2}\\ -\\ 2}\\ +\\ C$"
+     ],
+     "distractors": [
+      "$4x^{2}e^{2x^{2}\\ -\\ 2}\\ +\\ C$",
+      "$2x^{2}e^{x^{2}\\ -\\ 1}\\ +\\ C$",
+      "$x^{2}e^{2x^{2}\\ -\\ 2}\\ +\\ C$"
+     ],
+     "solution": ""
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "code": "1.0",
+   "title": "Számtani haladvány"
+  },
+  {
+   "code": "1.1",
+   "title": "Számtani haladvány összegképlete"
+  },
+  {
+   "code": "1.2",
+   "title": "Függvények összetétele"
+  },
+  {
+   "code": "1.3",
+   "title": "Elsőfokú függvények – paraméteres feladatok"
+  },
+  {
+   "code": "1.4",
+   "title": "Exponenciális egyenletek"
+  },
+  {
+   "code": "1.5",
+   "title": "Közös alapra visszavezethető exponenciális egyenletek"
+  },
+  {
+   "code": "1.6",
+   "title": "Valószínűségszámítás"
+  },
+  {
+   "code": "1.7",
+   "title": "Valószínűségszámítás – számjegyes feladatok"
+  },
+  {
+   "code": "1.8",
+   "title": "Szakasz hossza és háromszög kerülete"
+  },
+  {
+   "code": "1.9",
+   "title": "Szakasz felezőpontja, oldalfelezők, középvonalak"
+  },
+  {
+   "code": "2.0",
+   "title": "A háromszög területe"
+  },
+  {
+   "code": "2.1",
+   "title": "Trigonometrikus kifejezések helyettesítési értéke"
+  },
+  {
+   "code": "2.2",
+   "title": "Paraméteres mátrix determinánsa"
+  },
+  {
+   "code": "2.3",
+   "title": "Mátrix inverze"
+  },
+  {
+   "code": "2.4",
+   "title": "Determinánsos egyenletek"
+  },
+  {
+   "code": "2.5",
+   "title": "Belső műveletek kiszámítása"
+  },
+  {
+   "code": "2.6",
+   "title": "Műveletes egyenletek"
+  },
+  {
+   "code": "2.7",
+   "title": "Többtényezős műveletsorok"
+  },
+  {
+   "code": "2.8",
+   "title": "Törtfüggvények deriválása"
+  },
+  {
+   "code": "2.9",
+   "title": "Az érintő egyenlete"
+  },
+  {
+   "code": "3.0",
+   "title": "Egyenlőtlenségek igazolása monotonitással"
+  },
+  {
+   "code": "3.1",
+   "title": "Határozatlan integrálok egyszerűsítéssel"
+  },
+  {
+   "code": "3.2",
+   "title": "Adott ponton átmenő primitív függvény"
+  },
+  {
+   "code": "3.3",
+   "title": "Helyettesítéses integrálás: ∫ f(x) · f′(x) dx"
+  }
+ ]
+}

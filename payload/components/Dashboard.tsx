@@ -140,7 +140,8 @@ export async function WelcomeDashboard({ payload, user }: { payload: Payload; us
 
   if (!resources.docs.some((r) => r.kind === "formulas" && r.file))
     todos.push({ text: "Nincs feltöltött képletgyűjtemény (PDF)", href: "/admin/collections/resources" });
-  if (!resources.docs.some((r) => r.kind === "past-exam" && r.file))
+  // An exam paper has its PDFs in four fields (paper HU/RO, barem RO/HU), not in "file".
+  if (!resources.docs.some((r) => r.kind === "past-exam" && (r.subjectHu || r.subjectRo || r.baremRo || r.baremHu)))
     todos.push({ text: "Nincs feltöltött korábbi érettségi tétel (PDF)", href: "/admin/collections/resources" });
   if (!groups.totalDocs) todos.push({ text: "Még nincs diákcsoport – add hozzá a diákjaid e-mail címét", href: "/admin/collections/groups/create" });
 

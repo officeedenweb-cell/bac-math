@@ -9,7 +9,7 @@ import { revalidateHooks } from "../hooks/revalidate";
 
 /** Accepted answers: one per line. Each line must be machine-checkable (same parser as the student-side checker). Not needed for a proof. */
 const validateAnswers = (value: string | null | undefined, { siblingData }: { siblingData?: { kind?: string } }) => {
-  if (siblingData?.kind === "proof") return true;
+  if (siblingData?.kind && siblingData.kind !== "answer") return true;
   const lines = String(value ?? "")
     .split("\n")
     .map((l) => l.trim())
@@ -68,8 +68,9 @@ function itemsField(): ArrayField {
         name: "kind",
         label: "Hogyan válaszol a diák?",
         type: "radio",
-        defaultValue: "answer",
+        defaultValue: "choice",
         options: [
+          { label: "Feleletválasztós (A–D)", value: "choice" },
           { label: "Beírja a végeredményt (a gép ellenőrzi)", value: "answer" },
           { label: "Levezetés – ha nincs végeredmény, pl. „Igazold, hogy…” (a diák leírja, majd a megoldással összeveti)", value: "proof" },
         ],
@@ -81,8 +82,31 @@ function itemsField(): ArrayField {
         description:
           "Bármilyen alakban megadhatod: szám, megoldáshalmaz, kifejezés, primitív függvény, egyenlőtlenség, intervallum, pont, vektor, egyenes egyenlete, mátrix. Az egyenértékű alakokat (√27 = 3√3, 3 + 4x) magától is elfogadja.",
         validate: validateAnswers as never,
-        condition: (_data, sibling) => sibling?.kind !== "proof",
+        condition: (_data, sibling) => sibling?.kind === "answer",
       }),
+      // Multiple choice: the right answer and three wrong ones; the student sees them in a new order every time.
+      mathField("correct", "Helyes válasz", {
+        rows: 1,
+        compact: true,
+        description: false,
+        condition: (_data, sibling) => (sibling?.kind ?? "choice") === "choice",
+        validate: ((value: string | null | undefined, { siblingData }: { siblingData?: { kind?: string } }) =>
+          (siblingData?.kind ?? "choice") === "choice" && !String(value ?? "").trim() ? "Add meg a helyes választ." : true) as never,
+      }),
+      {
+        type: "row",
+        admin: { condition: (_data, sibling) => (sibling?.kind ?? "choice") === "choice" },
+        fields: ([1, 2, 3] as const).map((n) =>
+          mathField(`wrong${n}`, `Rossz válasz ${n}`, {
+            rows: 1,
+            width: "33%",
+            compact: true,
+            description: false,
+            validate: ((value: string | null | undefined, { siblingData }: { siblingData?: { kind?: string } }) =>
+              (siblingData?.kind ?? "choice") === "choice" && !String(value ?? "").trim() ? "Feleletválasztósnál 3 rossz válasz kell." : true) as never,
+          }),
+        ),
+      },
       mathField("solution", "Megoldás (levezetésnél kötelező – ezzel veti össze a diák a sajátját)", {
         rows: 3,
         description: false,
@@ -142,7 +166,8 @@ export const Tests: CollectionConfig = {
       "Egy próbatétel = egy teljes érettségi tétel. A részeket (I., II., III.) a lenti fülekre kattintva éred el; amelyik rész még üres, azt a diák „hamarosan” jelzéssel látja.",
       "A diák egy rész összes feladatát egy lapon látja, a választ maga írja be, és csak a végén kap kiértékelést (pontszám, helyes válaszok, megoldás).",
       "Témakör: ha a diák egy feladatot elront, a kiértékelésnél ennek a témakörnek a videójához, gyakorló feladataihoz és kvízéhez küldjük.",
-      "Elfogadott helyes válaszok: soronként egy alak – szám, megoldáshalmaz, kifejezés, primitív + C, egyenlőtlenség, intervallum, pont, vektor, egyenes, mátrix. A gép minden egyenértékű alakot elfogad.",
+      "Feleletválasztós feladat (alapértelmezett): egy helyes és három rossz válasz – a diák minden indításkor más sorrendben látja őket.",
+      "Beírós feladat: soronként egy elfogadott alak – szám, megoldáshalmaz, kifejezés, primitív + C, egyenlőtlenség, intervallum, pont, vektor, egyenes, mátrix. A gép minden egyenértékű alakot elfogad.",
       "Ha a feladatnak nincs végeredménye (pl. „Igazold, hogy…”), válaszd a „Levezetés” típust: a diák leírja a levezetését, összeveti a te megoldásoddal, és bejelöli, sikerült-e. Az Eredményeknél látod a levezetést, és felülbírálhatod.",
       "Megjegyzés a diáknak: ha szeretnél valamit üzenni a diáknak egy feladatnál, a feladat alatt jelenik meg.",
       "Jelölés: amit a diák a feladat számaként lát (pl. 3 vagy 2. a)). Üresen hagyva a sorszám kerül bele. A sorrendet a feladatok húzásával (⋮⋮) változtathatod.",

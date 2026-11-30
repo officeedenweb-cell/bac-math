@@ -198,11 +198,15 @@ export interface Test {
            * Ha szeretnél valamit üzenni a diáknak ennél a feladatnál (pl. „Figyelj az értelmezési tartományra!”). A feladat alatt jelenik meg.
            */
           hint?: string | null;
-          kind?: ('answer' | 'proof') | null;
+          kind?: ('choice' | 'answer' | 'proof') | null;
           /**
            * Bármilyen alakban megadhatod: szám, megoldáshalmaz, kifejezés, primitív függvény, egyenlőtlenség, intervallum, pont, vektor, egyenes egyenlete, mátrix. Az egyenértékű alakokat (√27 = 3√3, 3 + 4x) magától is elfogadja.
            */
           answers?: string | null;
+          correct?: string | null;
+          wrong1?: string | null;
+          wrong2?: string | null;
+          wrong3?: string | null;
           solution?: string | null;
           /**
            * A fájl neve .mp4-re végződjön (pl. „1.1 video.mp4”, ne „… másolata”). iPhone/iPad-felvételnél exportáld „Leginkább kompatibilis” (H.264) formátumban, hogy minden böngésző lejátssza.
@@ -236,11 +240,15 @@ export interface Test {
            * Ha szeretnél valamit üzenni a diáknak ennél a feladatnál (pl. „Figyelj az értelmezési tartományra!”). A feladat alatt jelenik meg.
            */
           hint?: string | null;
-          kind?: ('answer' | 'proof') | null;
+          kind?: ('choice' | 'answer' | 'proof') | null;
           /**
            * Bármilyen alakban megadhatod: szám, megoldáshalmaz, kifejezés, primitív függvény, egyenlőtlenség, intervallum, pont, vektor, egyenes egyenlete, mátrix. Az egyenértékű alakokat (√27 = 3√3, 3 + 4x) magától is elfogadja.
            */
           answers?: string | null;
+          correct?: string | null;
+          wrong1?: string | null;
+          wrong2?: string | null;
+          wrong3?: string | null;
           solution?: string | null;
           /**
            * A fájl neve .mp4-re végződjön (pl. „1.1 video.mp4”, ne „… másolata”). iPhone/iPad-felvételnél exportáld „Leginkább kompatibilis” (H.264) formátumban, hogy minden böngésző lejátssza.
@@ -274,11 +282,15 @@ export interface Test {
            * Ha szeretnél valamit üzenni a diáknak ennél a feladatnál (pl. „Figyelj az értelmezési tartományra!”). A feladat alatt jelenik meg.
            */
           hint?: string | null;
-          kind?: ('answer' | 'proof') | null;
+          kind?: ('choice' | 'answer' | 'proof') | null;
           /**
            * Bármilyen alakban megadhatod: szám, megoldáshalmaz, kifejezés, primitív függvény, egyenlőtlenség, intervallum, pont, vektor, egyenes egyenlete, mátrix. Az egyenértékű alakokat (√27 = 3√3, 3 + 4x) magától is elfogadja.
            */
           answers?: string | null;
+          correct?: string | null;
+          wrong1?: string | null;
+          wrong2?: string | null;
+          wrong3?: string | null;
           solution?: string | null;
           /**
            * A fájl neve .mp4-re végződjön (pl. „1.1 video.mp4”, ne „… másolata”). iPhone/iPad-felvételnél exportáld „Leginkább kompatibilis” (H.264) formátumban, hogy minden böngésző lejátssza.
@@ -845,6 +857,10 @@ export interface TestsSelect<T extends boolean = true> {
               hint?: T;
               kind?: T;
               answers?: T;
+              correct?: T;
+              wrong1?: T;
+              wrong2?: T;
+              wrong3?: T;
               solution?: T;
               video?: T;
               note?: T;
@@ -864,6 +880,10 @@ export interface TestsSelect<T extends boolean = true> {
               hint?: T;
               kind?: T;
               answers?: T;
+              correct?: T;
+              wrong1?: T;
+              wrong2?: T;
+              wrong3?: T;
               solution?: T;
               video?: T;
               note?: T;
@@ -883,6 +903,10 @@ export interface TestsSelect<T extends boolean = true> {
               hint?: T;
               kind?: T;
               answers?: T;
+              correct?: T;
+              wrong1?: T;
+              wrong2?: T;
+              wrong3?: T;
               solution?: T;
               video?: T;
               note?: T;

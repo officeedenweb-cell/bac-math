@@ -5,7 +5,7 @@ import { helpPanel } from "../fields/help";
 import { mathField } from "../fields/math";
 import { revalidateHooks } from "../hooks/revalidate";
 
-/** Gyakorló feladatsorok: a list of exercises; answer/solution shown to students on click. */
+/** Gyakorló feladatsorok: a list of exercises; the result ("Eredmény") and the derivation ("Levezetés") are shown to students on click. */
 export const PracticeSets: CollectionConfig = {
   slug: "practice-sets",
   labels: { singular: "Gyakorló feladatsor", plural: "Gyakorló feladatsorok" },
@@ -41,8 +41,8 @@ export const PracticeSets: CollectionConfig = {
         {
           type: "row",
           fields: [
-            mathField("answer", "Válasz (nem kötelező)", { rows: 1, width: "35%", compact: true, description: false }),
-            mathField("solution", "Megoldás (nem kötelező)", { rows: 3, width: "65%", description: false }),
+            mathField("answer", "Eredmény (nem kötelező)", { rows: 1, width: "35%", compact: true, description: false }),
+            mathField("solution", "Levezetés (nem kötelező)", { rows: 3, width: "65%", description: false }),
           ],
         },
       ],

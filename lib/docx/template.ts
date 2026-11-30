@@ -10,7 +10,8 @@
  *   + one table; columns are matched by header name, so order does not matter:
  *     Kvíz:     Sorszám | Feladat | (Megjegyzés a diáknak) | Helyes válasz | Rossz válasz 1-3 | Megoldás
  *     Teszt:    Sorszám | (Közös bevezető) | Feladat | (Megjegyzés a diáknak) | Témakör |
- *               Helyes válasz(ok) – one accepted form per line, or "Levezetés" for a proof | Megoldás
+ *               Helyes válasz(ok) – one accepted form per line, or "Levezetés" for a proof |
+ *               Rossz válasz 1-3 (filled in: multiple choice) | Megoldás
  *     Gyakorló: Sorszám | Feladat | (Megjegyzés a diáknak) | Válasz | Megoldás
  *
  * Everything else in the document (instructions, notes) is ignored.
@@ -66,11 +67,11 @@ function columnOf(header: string): Col | null {
   if (h === "#" || h.startsWith("sorszam") || h === "nr") return "num";
   if (h.startsWith("helyes") || h === "jovalasz") return "correct";
   if (h.startsWith("rossz") || h.startsWith("helytelen")) return "wrong";
-  if (h.startsWith("megoldas")) return "solution";
+  if (h.startsWith("megoldas") || h.startsWith("levezetes")) return "solution";
   if (h.startsWith("temakor")) return "topic";
   if (h.startsWith("kozos") || h.startsWith("bevezeto")) return "intro";
   if (h.startsWith("megjegyzes") || h.startsWith("utmutatas")) return "hint";
-  if (h.startsWith("valasz") || h === "eredmeny") return "answer";
+  if (h.startsWith("valasz") || h.startsWith("eredmeny")) return "answer";
   if (h.startsWith("feladat") || h.startsWith("kerdes")) return "prompt";
   return null;
 }
@@ -247,8 +248,17 @@ export function parseTemplate(blocks: Block[], opts: ParseOptions = {}): ImportR
       const prompt = cell(cells, "prompt");
       // "Levezetés" in the answer cell: a proof ("Igazold, hogy…") – the student writes it out and compares it with the solution.
       const proof = isProofMarker(cell(cells, "correct"));
+      // Wrong answers filled in: a multiple-choice item (the student picks from the four).
+      const wrongs = wrongIdx.map((i) => normalizeAnswer(cells[i] ?? "")).filter(Boolean);
+      const choice = !proof && wrongs.length > 0;
       // One accepted answer per line inside the cell (the teacher presses Enter between forms).
       const answers = proof ? [] : cell(cells, "correct").split("\n").map(normalizeAnswer).filter(Boolean);
+      if (choice) {
+        if (answers.length > 1) err("Feleletválasztós feladatnál csak egy helyes válasz lehet (a cellában több sor van).", n);
+        if (wrongs.length !== 3) err(`${wrongs.length} rossz válasz van megadva – feleletválasztósnál 3 kell (vagy egy se, ha a diák írja be a választ).`, n);
+        const keys = [answers[0] ?? "", ...wrongs].map(answerKey);
+        if (new Set(keys).size !== keys.length) err("Két válaszlehetőség megegyezik.", n);
+      }
       const solution = cell(cells, "solution");
       const hint = cell(cells, "hint");
       if (!prompt) err("Üres a feladat szövege.", n);
@@ -256,8 +266,8 @@ export function parseTemplate(blocks: Block[], opts: ParseOptions = {}): ImportR
       if (proof && !solution) err("Levezetésnél add meg a megoldást – a diák ezzel veti össze a sajátját.", n);
       const keys = answers.map(answerKey);
       if (new Set(keys).size !== keys.length) err("Ugyanaz a helyes válasz kétszer szerepel.", n);
-      // The student types the answer, so it must be machine-checkable (same parser as the checker).
-      for (const a of answers) {
+      // A typed answer must be machine-checkable (same parser as the checker); options need not be.
+      for (const a of choice ? [] : answers) {
         if (!parseAnswer(a))
           err(
             `A helyes válasz („${a}”) nem ellenőrizhető. Mértékegység és szöveg nélkül írd be (pl. „15 cm²” helyett „15”). ` +
@@ -266,7 +276,7 @@ export function parseTemplate(blocks: Block[], opts: ParseOptions = {}): ImportR
             n,
           );
       }
-      if (wrongIdx.some((i) => cells[i])) warn("A tesztnél nincsenek rossz válaszok (a diák maga írja be a választ) – a „Rossz válasz” oszlopokat figyelmen kívül hagyjuk.", n);
+      if (proof && wrongs.length) warn("Levezetésnél nincsenek rossz válaszok – a „Rossz válasz” oszlopokat figyelmen kívül hagyjuk.", n);
       imageCheck(cells, n);
       const intro = cell(cells, "intro");
       return {
@@ -274,8 +284,8 @@ export function parseTemplate(blocks: Block[], opts: ParseOptions = {}): ImportR
         ...(intro ? { intro } : {}),
         prompt,
         ...(hint ? { hint } : {}),
-        ...(proof ? { kind: "proof" as const } : {}),
-        answers,
+        ...(proof ? { kind: "proof" as const } : choice ? { kind: "choice" as const, distractors: wrongs } : {}),
+        answers: choice ? answers.slice(0, 1) : answers,
         topicCode: checkTopic(cell(cells, "topic"), n),
         ...(solution ? { solution } : {}),
       };

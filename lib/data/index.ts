@@ -99,13 +99,17 @@ async function snapshot(): Promise<Snapshot> {
             topicId: topicSlug(it.topic),
             ...(it.intro?.trim() ? { intro: it.intro } : {}),
             prompt: it.prompt,
-            answers: String(it.answers ?? "")
-              .split("\n")
-              .map((a) => a.trim())
-              .filter(Boolean),
+            answers:
+              it.kind === "choice"
+                ? [String(it.correct ?? "").trim()]
+                : String(it.answers ?? "")
+                    .split("\n")
+                    .map((a) => a.trim())
+                    .filter(Boolean),
+            ...(it.kind === "choice" ? { distractors: [it.wrong1, it.wrong2, it.wrong3].map((w) => String(w ?? "").trim()).filter(Boolean) } : {}),
             ...(it.solution ? { solution: it.solution } : {}),
             ...(it.hint?.trim() ? { hint: it.hint } : {}),
-            ...(it.kind === "proof" ? { kind: "proof" as const } : {}),
+            ...(it.kind === "proof" || it.kind === "choice" ? { kind: it.kind } : {}),
             ...(mediaUrl(it.video) ? { videoUrl: mediaUrl(it.video) } : {}),
           }),
         ),

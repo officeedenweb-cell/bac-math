@@ -316,7 +316,7 @@ function Rows({ result }: { result: ImportPlan["result"] }) {
   }
   if (result.kind === "teszt") {
     return (
-      <Table head={["#", "Feladat", "Témakör", "Elfogadott válaszok (és amit a rendszer felismert)"]}>
+      <Table head={["#", "Feladat", "Témakör", "Válaszok"]}>
         {result.items.map((it) => (
           <tr key={it.label}>
             <td>{it.label}</td>
@@ -334,6 +334,18 @@ function Rows({ result }: { result: ImportPlan["result"] }) {
             <td className="bm-ok">
               {it.kind === "proof" ? (
                 <span className="bm-chip">Levezetés – a diák leírja, és a megoldással összeveti</span>
+              ) : it.kind === "choice" ? (
+                <>
+                  <span className="bm-chip" title="Helyes válasz">
+                    ✓ <MathText text={it.answers[0] ?? ""} />
+                  </span>
+                  {(it.distractors ?? []).map((d, k) => (
+                    <span key={k} className="bm-chip bm-muted" title="Rossz válasz">
+                      ✗ <MathText text={d} />
+                    </span>
+                  ))}
+                  <small className="bm-muted" style={{ display: "block" }}>feleletválasztós (A–D)</small>
+                </>
               ) : (
                 it.answers.map((a, k) => (
                   <span key={k} className="bm-chip" title="Így ismerte fel a rendszer">

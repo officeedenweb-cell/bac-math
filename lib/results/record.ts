@@ -75,7 +75,9 @@ export async function recordTestAttempt(payload: Payload, userId: number | strin
           topic: relId(it.topic),
           // b), c) are stored with their group's shared text, so the result is readable on its own.
           prompt: intro ? `${intro}\n\n${String(it.prompt ?? "")}` : String(it.prompt ?? ""),
-          accepted: String(it.answers ?? "").split("\n").map((s) => s.trim()).filter(Boolean),
+          accepted:
+            it.kind === "choice" ? [String(it.correct ?? "").trim()] : String(it.answers ?? "").split("\n").map((s) => s.trim()).filter(Boolean),
+          choice: it.kind === "choice",
           proof: it.kind === "proof",
           solution: String(it.solution ?? ""),
         },
@@ -87,7 +89,8 @@ export async function recordTestAttempt(payload: Payload, userId: number | strin
     const item = byId.get(String(id));
     if (!item || seen.has(String(id))) return []; // unknown (content changed meanwhile) or duplicate
     seen.add(String(id));
-    const given = clip(answer, item.proof ? MAX_PROOF : MAX_ANSWER).trim();
+    // A chosen option may be long (a matrix in LaTeX).
+    const given = clip(answer, item.proof || item.choice ? MAX_PROOF : MAX_ANSWER).trim();
     return [
       {
         itemId: String(id),
@@ -99,7 +102,8 @@ export async function recordTestAttempt(payload: Payload, userId: number | strin
         // For a proof the "expected" answer is the teacher's solution; it counts once the student has assessed it.
         expected: item.proof ? item.solution : item.accepted.join("\n"),
         given,
-        correct: item.proof ? false : checkAnswer(given, item.accepted),
+        // Multiple choice: the chosen option must be the right one, exactly.
+        correct: item.proof ? false : item.choice ? given === item.accepted[0] : checkAnswer(given, item.accepted),
         proof: item.proof,
       },
     ];

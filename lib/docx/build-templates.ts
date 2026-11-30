@@ -9,11 +9,8 @@ import { strToU8, zipSync } from "fflate";
 import type { MockTest, PracticeSet, Quiz, RichText, Topic } from "../content/types";
 import { nextTopicCode } from "../content/topic-code";
 import { segments } from "./rich";
-import { PELDA_KEPLET, PELDA_TESZT_II, PELDA_TESZT_III, type ExampleTestRow } from "./template-examples";
-import topicsJson from "../../data/topics.json";
-import testsJson from "../../data/tests.json";
-import quizzesJson from "../../data/quizzes.json";
-import practiceJson from "../../data/practice.json";
+import { PELDA_KEPLET } from "./template-examples";
+import EXAMPLES from "./examples.json";
 
 /** A topic as listed in the template's "Témakör-kódok" table. */
 export interface TemplateTopic {
@@ -22,11 +19,6 @@ export interface TemplateTopic {
 }
 
 // The filled examples are built from the original sample content (data/*.json).
-const exampleTopics = topicsJson as Topic[];
-const tests = testsJson as MockTest[];
-const quizzes = quizzesJson as Quiz[];
-const practice = practiceJson as PracticeSet[];
-const codeOf = (topicId: string) => exampleTopics.find((t) => t.id === topicId)!.code;
 
 /* ======================= LaTeX (subset) -> OMML ======================= */
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -411,19 +403,30 @@ const TESZT_COLS = [
   "Feladat",
   "Megjegyzés a diáknak (nem kötelező)",
   "Témakör",
-  "Helyes válasz(ok) – soronként egy, vagy: Levezetés",
+  "Helyes válasz – beírósnál soronként egy alak, vagy: Levezetés",
+  "Rossz válasz 1",
+  "Rossz válasz 2",
+  "Rossz válasz 3",
   "Megoldás (levezetésnél kötelező)",
 ];
-const TESZT_W = [800, 2200, 3800, 1700, 1000, 2700, 2800];
-const GYAK_COLS = ["Sorszám", "Feladat", "Megjegyzés a diáknak (nem kötelező)", "Válasz (nem kötelező)", "Megoldás (nem kötelező)"];
+const TESZT_W = [600, 1700, 3000, 1200, 800, 1800, 1300, 1300, 1300, 2000];
+const GYAK_COLS = ["Sorszám", "Feladat", "Megjegyzés a diáknak (nem kötelező)", "Eredmény (nem kötelező)", "Levezetés (nem kötelező)"];
 const GYAK_W = [900, 5200, 2000, 2400, 4500];
 const HINT_HELP =
   "„Megjegyzés a diáknak” oszlop: ha szeretnél valamit üzenni a diáknak egy feladatnál (pl. „Figyelj az értelmezési tartományra!”), írd ide – a feladat alatt jelenik meg. Üresen is hagyhatod.";
 
 const emptyRows = (n: number, cols: number) => Array.from({ length: n }, (_, k) => [String(k + 1), ...Array(cols - 1).fill("")]);
 
-function kvizDoc(quiz: Quiz | null, list: TemplateTopic[]) {
-  const topic = quiz ? exampleTopics.find((t) => t.id === quiz.topicId)! : null;
+/**
+ * The examples are a snapshot of real content on the site (lib/docx/examples.json), so an
+ * example uploaded by mistake changes nothing. Refresh it when that content changes.
+ */
+type QuizExample = (typeof EXAMPLES)["quiz"];
+type PracticeExample = (typeof EXAMPLES)["practice"];
+type TestExample = (typeof EXAMPLES)["tests"][number];
+
+function kvizDoc(quiz: QuizExample | null, list: TemplateTopic[]) {
+  const topic = quiz?.topic ?? null;
   return doc({
     topics: list,
     title: "BACmath – Kvíz feltöltése",
@@ -440,33 +443,37 @@ function kvizDoc(quiz: Quiz | null, list: TemplateTopic[]) {
       HINT_HELP,
     ],
     tasks: table(KVIZ_COLS, KVIZ_W, quiz
-      ? quiz.questions.map((q, k) => [String(k + 1), q.prompt, q.hint ?? "", q.correct, ...q.distractors, q.solution ?? ""])
+      ? quiz.questions.map((q, k) => [String(k + 1), q.prompt, q.hint, q.correct, ...q.wrong, q.solution])
       : emptyRows(10, KVIZ_COLS.length)),
   });
 }
 
-type TestRows = { part: "I" | "II" | "III"; number: string; title: string; rows: string[][] };
+const ROMAN = ["I", "II", "III"] as const;
 
-/** The rows of an example: part I from the site's data, parts II–III from the examples (with a proof). */
-const exampleRows = (rows: ExampleTestRow[]) =>
-  rows.map((r) => [r.label, r.intro, r.prompt, r.hint, r.topic, r.answers.join("\n"), r.solution]);
-
-function tesztDoc(t: TestRows | null, list: TemplateTopic[]) {
+function tesztDoc(ex: TestExample | null, list: TemplateTopic[]) {
+  const t = ex && {
+    part: ROMAN[ex.part - 1],
+    number: String(ex.number),
+    title: ex.title,
+    rows: ex.rows.map((r) => [r.label, r.intro, r.prompt, r.hint, r.topic, r.answers.join("\n"), ...[0, 1, 2].map((k) => r.distractors[k] ?? ""), r.solution]),
+  };
   return doc({
     topics: list,
     title: "BACmath – Próbatétel egy részének feltöltése",
     help: [],
     meta: [
-      ["Típus", "Teszt", "Ne módosítsd. Ebből tudja a rendszer, hogy ez egy online próbatétel egy része (a diák beírja a választ)."],
+      ["Típus", "Teszt", "Ne módosítsd. Ebből tudja a rendszer, hogy ez egy online próbatétel egy része."],
       ["Teszt száma", t?.number ?? "", "Hányadik próbatétel (1, 2, 3, …). Ha még nincs ilyen számú próbatétel, létrejön.\nUgyanezzel a számmal és résszel újra feltöltve a rész tartalma frissül."],
       ["Rész", t?.part ?? "I", "Az érettségi melyik része: I, II vagy III.\nEgy fájl egy részt tölt fel – a próbatétel többi részét nem írja felül."],
       ["Cím", t?.title ?? "", "A próbatétel neve, ezt látja a diák, pl. „1. próbatétel”."],
     ],
     tasksHelp: [
-      "Az I. rész 6 feladat, a II. és III. rész 2 × 3 alfeladat (1. a), 1. b), 1. c), 2. a) …). A diák a választ maga írja be, mint az igazi érettségin, az eredményt a végén látja.",
+      "Az I. rész 6 feladat, a II. és III. rész 2 × 3 alfeladat (1. a), 1. b), 1. c), 2. a) …). A diák az egész részt egyszerre küldi be, és a végén látja az eredményt.",
+      "Feleletválasztós feladat: írd be a helyes választ és a 3 rossz választ – a diák a négy közül választ, minden indításkor más sorrendben.",
+      "Beírós feladat: hagyd üresen a „Rossz válasz” oszlopokat – ilyenkor a diák maga írja be a választ.",
       "Sorszám: amit a diák a feladat számaként lát – az I. részben 1–6, a II–III. részben pl. „1. a)”.",
       "Közös bevezető: a II–III. részben az a), b), c) alfeladatok közös szövege (pl. „Adott az A(x) mátrix…”). Csak az a) sorába írd – a diák egyszer, az alfeladatok fölött látja. Az I. részben hagyd üresen.",
-      "Helyes válasz: a végeredmény, mértékegység és szöveg nélkül. Lehet szám, megoldáshalmaz, kifejezés vagy függvény, primitív függvény + C-vel, egyenlőtlenség, intervallum, pont, vektor, egyenes egyenlete vagy mátrix (a képleteket Word-egyenletként írd be). A rendszer minden egyenértékű alakot elfogad, a feltöltéskor pedig megmutatja, minek ismerte fel a választ.",
+      "Beírósnál a helyes válasz a végeredmény, mértékegység és szöveg nélkül. Lehet szám, megoldáshalmaz, kifejezés vagy függvény, primitív függvény + C-vel, egyenlőtlenség, intervallum, pont, vektor, egyenes egyenlete vagy mátrix (a képleteket Word-egyenletként írd be). A rendszer minden egyenértékű alakot elfogad, a feltöltéskor pedig megmutatja, minek ismerte fel a választ.",
       "Ha a helyes válasz többféleképpen is leírható, írd mindegyik alakot ugyanabba a cellába, külön sorba (Enter).",
       "Ha a feladatnak nincs végeredménye (pl. „Igazold, hogy…”, Arătați că…): a Helyes válasz cellába írd be: Levezetés. Ha van végeredménye, azt írd be – a diák is azt írja be. A diák ilyenkor leírja a levezetését, majd összeveti a te megoldásoddal, és ő jelöli be, sikerült-e – ezért a Megoldás oszlop itt kötelező. Az eredményeknél látod a levezetését, és felülbírálhatod.",
       HINT_HELP,
@@ -477,8 +484,8 @@ function tesztDoc(t: TestRows | null, list: TemplateTopic[]) {
   });
 }
 
-function gyakDoc(set: PracticeSet | null, list: TemplateTopic[], keplet = "") {
-  const topic = set ? exampleTopics.find((t) => t.id === set.topicId)! : null;
+function gyakDoc(set: PracticeExample | null, list: TemplateTopic[], keplet = "") {
+  const topic = set?.topic ?? null;
   return doc({
     topics: list,
     title: "BACmath – Gyakorló feladatok feltöltése",
@@ -496,11 +503,11 @@ function gyakDoc(set: PracticeSet | null, list: TemplateTopic[], keplet = "") {
       ],
     ],
     tasksHelp: [
-      "A „Válasz” és a „Megoldás” a diáknak csak kattintásra jelenik meg. Mindkettő elhagyható – ilyenkor a diák nem lát megoldás gombot.",
+      "Az „Eredmény” (a végeredmény) és a „Levezetés” (a lépések) a diáknak csak kattintásra jelenik meg, a „Megoldás megmutatása” gombra. Bármelyik elhagyható; ha mindkettő üres, a diák nem lát megoldás gombot.",
       HINT_HELP,
     ],
     tasks: table(GYAK_COLS, GYAK_W, set
-      ? set.items.map((it, k) => [String(k + 1), it.prompt, it.hint ?? "", it.answer ?? "", it.solution ?? ""])
+      ? set.items.map((it, k) => [String(k + 1), it.prompt, it.hint, it.answer, it.solution])
       : emptyRows(10, GYAK_COLS.length)),
   });
 }
@@ -525,29 +532,18 @@ export function buildTemplate(name: TemplateName, topics: TemplateTopic[]): Uint
     case "BACmath_Kviz_sablon.docx":
       return kvizDoc(null, topics);
     case "BACmath_Kviz_pelda.docx":
-      return kvizDoc(quizzes.find((q) => q.id === "kviz-1-1")!, topics);
+      return kvizDoc(EXAMPLES.quiz, topics);
     case "BACmath_Teszt_sablon.docx":
       return tesztDoc(null, topics);
-    case "BACmath_Teszt_pelda.docx": {
-      const t = tests[0];
-      const rows = (t.parts.find((p) => p.part === 1)?.items ?? []).map((it) => [
-        it.label,
-        it.intro ?? "",
-        it.prompt,
-        it.hint ?? "",
-        codeOf(it.topicId),
-        it.answers.join("\n"),
-        it.solution ?? "",
-      ]);
-      return tesztDoc({ part: "I", number: String(t.number), title: t.title, rows }, topics);
-    }
+    case "BACmath_Teszt_pelda.docx":
+      return tesztDoc(EXAMPLES.tests[0], topics);
     case "BACmath_Teszt_pelda_II.docx":
-      return tesztDoc({ part: "II", number: "1", title: "1. próbatétel", rows: exampleRows(PELDA_TESZT_II) }, topics);
+      return tesztDoc(EXAMPLES.tests[1], topics);
     case "BACmath_Teszt_pelda_III.docx":
-      return tesztDoc({ part: "III", number: "1", title: "1. próbatétel", rows: exampleRows(PELDA_TESZT_III) }, topics);
+      return tesztDoc(EXAMPLES.tests[2], topics);
     case "BACmath_Gyakorlo_sablon.docx":
       return gyakDoc(null, topics);
     case "BACmath_Gyakorlo_pelda.docx":
-      return gyakDoc(practice.find((p) => p.id === "gyakorlo-1-5")!, topics, PELDA_KEPLET);
+      return gyakDoc(EXAMPLES.practice, topics, EXAMPLES.practice.intro || PELDA_KEPLET);
   }
 }

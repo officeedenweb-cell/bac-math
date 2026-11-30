@@ -11,10 +11,11 @@ import { typedToLatex } from "@/lib/answers/preview";
 import { useUser } from "@/lib/auth/client";
 import { article, ordinalLabel, partLabel, type ExamPart, type TestItem } from "@/lib/content/types";
 import type { TopicRef } from "@/lib/data";
-import { saveTestResult, useStored, type TestResult } from "@/lib/progress";
+import { saveTestResult, shuffle, useStored, type TestResult } from "@/lib/progress";
 import { sendSelfCheck, sendTestAttempt } from "@/lib/results/client";
 import { AnswerGuide } from "./AnswerGuide";
 import { AnswerInput, DerivationInput } from "./AnswerInput";
+import { ChoiceInput } from "./ChoiceInput";
 import { Icon } from "@/components/Icon";
 import { SITE_TEXT_DEFAULTS, type SiteTexts } from "@/lib/content/site-texts";
 import { openVideo, VideoReveal } from "./VideoReveal";
@@ -67,6 +68,8 @@ export function TestPlayer({
   const offsets = sections.map((_, si) => sections.slice(0, si).reduce((n, s) => n + s.items.length, 0));
   const [phase, setPhase] = useState<Phase>("intro");
   const [answers, setAnswers] = useState<string[]>(() => flat.map(() => ""));
+  // Multiple-choice options, shuffled anew at every start.
+  const [options, setOptions] = useState<string[][]>(() => flat.map(() => []));
   const [result, setResult] = useState<TestResult | null>(null);
   const [confirmEmpty, setConfirmEmpty] = useState(false);
   const [startedAt, setStartedAt] = useState<string | null>(null);
@@ -76,6 +79,7 @@ export function TestPlayer({
 
   function start() {
     setAnswers(flat.map(() => ""));
+    setOptions(flat.map(({ item }) => (item.kind === "choice" ? shuffle([item.answers[0], ...(item.distractors ?? [])]) : [])));
     setResult(null);
     setConfirmEmpty(false);
     setStartedAt(new Date().toISOString());
@@ -93,7 +97,9 @@ export function TestPlayer({
       date: new Date().toISOString(),
       answers,
       // A proof counts once the student has compared it with the solution (below, after submitting).
-      correct: flat.map(({ item }, i) => (item.kind === "proof" ? false : checkAnswer(answers[i], item.answers))),
+      correct: flat.map(({ item }, i) =>
+        item.kind === "proof" ? false : item.kind === "choice" ? answers[i] === item.answers[0] : checkAnswer(answers[i], item.answers),
+      ),
       assessed: flat.map(() => null),
     };
     saveTestResult(user?.id, r);
@@ -136,7 +142,13 @@ export function TestPlayer({
             big={String(flat.length)}
             small={whole ? `feladat – ${sections.map((s) => partLabel(s.part)).join(", ")}` : `feladat – ${partLabel(sections[0].part)}`}
           />
-          <Fact big="beírod" small="a választ – nincs feleletválasztás" />
+          {flat.every(({ item }) => item.kind === "choice") ? (
+            <Fact big="választasz" small="a négy lehetőség közül (A–D)" />
+          ) : flat.some(({ item }) => item.kind === "choice") ? (
+            <Fact big="választasz" small="vagy beírod a választ" />
+          ) : (
+            <Fact big="beírod" small="a választ, mint az érettségin" />
+          )}
           <Fact big="a végén" small={whole ? "egyben kapod az eredményt, részenként is" : "látod az eredményt és a hibajelzőt"} />
         </ul>
         {guest && (
@@ -148,6 +160,7 @@ export function TestPlayer({
             {missingParts.length > 1 ? "érkeznek" : "érkezik"} – most a meglévő részeket oldod meg egyben.
           </p>
         )}
+        {flat.some(({ item }) => !item.kind) && (
         <details className="group mt-5 rounded-xl border border-line bg-white">
           <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold text-navy-800">
             <span aria-hidden className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-xs">?</span>
@@ -158,6 +171,7 @@ export function TestPlayer({
             <AnswerGuide />
           </div>
         </details>
+        )}
         {last && (
           <p className="mt-5 rounded-xl bg-navy-50 px-4 py-3 text-sm text-navy-800">
             Legutóbbi eredményed: <strong>{last.correct.filter(Boolean).length} / {last.correct.length}</strong> helyes
@@ -202,7 +216,17 @@ export function TestPlayer({
                       </p>
                       {item.hint && <TeacherHint text={item.hint} />}
                       <div className={`mt-4 ${item.kind === "proof" ? "max-w-2xl" : "max-w-xl"}`}>
-                        {item.kind === "proof" ? (
+                        {item.kind === "choice" ? (
+                          <ChoiceInput
+                            id={`answer-${item.id}`}
+                            options={options[i] ?? []}
+                            value={answers[i]}
+                            onChange={(v) => {
+                              setConfirmEmpty(false);
+                              setAnswers((a) => a.map((x, k) => (k === i ? v : x)));
+                            }}
+                          />
+                        ) : item.kind === "proof" ? (
                           <DerivationInput
                             id={`answer-${item.id}`}
                             value={answers[i]}
@@ -356,8 +380,8 @@ export function TestPlayer({
                     <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
                       <div className="rounded-lg bg-paper px-3 py-2">
                         <dt className="text-muted">Válaszod</dt>
-                        <dd className={`text-base ${given?.startsWith("$") ? "" : "font-mono"} ${ok ? "text-ok-600" : "text-bad-600"}`}>
-                          {given ? given.startsWith("$") ? <MathText text={given} /> : given : "—"}
+                        <dd className={`text-base ${given?.startsWith("$") || item.kind === "choice" ? "" : "font-mono"} ${ok ? "text-ok-600" : "text-bad-600"}`}>
+                          {given ? given.startsWith("$") || item.kind === "choice" ? <MathText text={given} /> : given : "—"}
                         </dd>
                       </div>
                       <div className="rounded-lg bg-paper px-3 py-2">

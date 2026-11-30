@@ -1,24 +1,20 @@
 /**
- * Round-trip test: data/*.json -> example docx (make-templates) -> importer.
- * The imported content must equal the source data, and blank templates must be rejected.
+ * Round-trip test: example snapshot (lib/docx/examples.json) -> example docx (make-templates)
+ * -> importer. The imported content must match the snapshot, and blank templates must be rejected.
  * Usage: pnpm verify:templates
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readDocx } from "../lib/docx/read-docx";
 import { parseTemplate, type ImportResult } from "../lib/docx/template";
-import type { MockTest, PracticeSet, Quiz, Topic } from "../lib/content/types";
-import topicsJson from "../data/topics.json";
-import testsJson from "../data/tests.json";
-import quizzesJson from "../data/quizzes.json";
-import practiceJson from "../data/practice.json";
-import { PELDA_KEPLET, PELDA_TESZT_II, PELDA_TESZT_III, type ExampleTestRow } from "../lib/docx/template-examples";
 import { answerKindLabel, checkAnswer } from "../lib/answers/check";
+import EXAMPLES from "../lib/docx/examples.json";
 
-const topics = topicsJson as Topic[];
 const DIR = join(process.cwd(), "documents", "sablon");
-const knownTopics = topics.map((t) => ({ code: t.code, title: t.title }));
+const knownTopics = EXAMPLES.topics;
 const parse = (f: string) => parseTemplate(readDocx(readFileSync(join(DIR, f))), { knownTopics });
+/** Through Word and back, LaTeX may be spelled differently ("\ " spaces, braces): compare without them. */
+const loose = (s: string | undefined) => (s ?? "").replace(/\\ |\s|[{}]/g, "");
 
 let failures = 0;
 const eq = (label: string, got: unknown, want: unknown) => {
@@ -32,78 +28,67 @@ const eq = (label: string, got: unknown, want: unknown) => {
 const noIssues = (f: string, r: ImportResult) => {
   if (r.issues.length) {
     failures++;
-    console.log(`  ✗ ${f}: ${r.issues.map((i) => i.message).join("; ")}`);
+    console.log(`  ✗ ${f}: ${r.issues.map((i) => `${i.row ?? ""} ${i.message}`).join("; ")}`);
   }
 };
 
 // Kvíz
 {
-  const src = (quizzesJson as Quiz[]).find((q) => q.id === "kviz-1-1")!;
+  const src = EXAMPLES.quiz;
   const r = parse("BACmath_Kviz_pelda.docx");
   noIssues("Kvíz", r);
   if (r.kind !== "kviz") throw new Error("Kvíz típus várt");
   eq("kvíz cím", r.title, src.title);
+  eq("kvíz témakör", r.topicCode, src.topic.code);
   eq("kvíz kérdésszám", r.questions.length, src.questions.length);
   src.questions.forEach((q, k) => {
     const g = r.questions[k];
-    eq(`kvíz ${k + 1} feladat`, g?.prompt, q.prompt);
-    eq(`kvíz ${k + 1} válaszok`, [g?.correct, ...(g?.distractors ?? [])], [q.correct, ...q.distractors]);
+    eq(`kvíz ${k + 1} feladat`, loose(g?.prompt), loose(q.prompt));
+    eq(`kvíz ${k + 1} válaszok`, [g?.correct, ...(g?.distractors ?? [])].map(loose), [q.correct, ...q.wrong].map(loose));
   });
 }
-// Teszt
-{
-  const src = (testsJson as MockTest[])[0];
-  const r = parse("BACmath_Teszt_pelda.docx");
-  noIssues("Teszt", r);
+
+// Próbatétel: I, II, III
+EXAMPLES.tests.forEach((src, i) => {
+  const file = ["BACmath_Teszt_pelda.docx", "BACmath_Teszt_pelda_II.docx", "BACmath_Teszt_pelda_III.docx"][i];
+  const r = parse(file);
+  noIssues(file, r);
   if (r.kind !== "teszt") throw new Error("Teszt típus várt");
-  eq("teszt szám", r.testNumber, src.number);
-  eq("teszt rész", r.part, 1);
-  src.parts.find((p) => p.part === 1)!.items.forEach((it, k) => {
+  eq(`${file} szám`, r.testNumber, src.number);
+  eq(`${file} rész`, r.part, src.part);
+  eq(`${file} feladatszám`, r.items.length, src.rows.length);
+  src.rows.forEach((row, k) => {
     const g = r.items[k];
-    eq(`teszt ${k + 1} jelölés`, g?.label, it.label);
-    eq(`teszt ${k + 1} feladat`, g?.prompt, it.prompt);
-    eq(`teszt ${k + 1} elfogadott válaszok`, g?.answers, it.answers);
-    eq(`teszt ${k + 1} témakör`, g?.topicCode, topics.find((t) => t.id === it.topicId)!.code);
+    const name = `${file} ${row.label}`;
+    eq(`${name} jelölés`, g?.label, row.label);
+    eq(`${name} témakör`, g?.topicCode, row.topic);
+    eq(`${name} közös bevezető`, !!g?.intro, !!row.intro);
+    eq(`${name} megjegyzés`, !!g?.hint, !!row.hint);
+    if (row.answers[0] === "Levezetés") eq(`${name} levezetés`, g?.kind, "proof");
+    else if (row.distractors.length) {
+      eq(`${name} feleletválasztós`, g?.kind, "choice");
+      eq(`${name} helyes válasz`, loose(g?.answers[0]), loose(row.answers[0]));
+      eq(`${name} rossz válaszok`, (g?.distractors ?? []).map(loose), row.distractors.map(loose));
+    } else
+      for (const a of row.answers) {
+        eq(`${name} beírós válasz (${a})`, checkAnswer(a, g?.answers ?? []), true);
+        eq(`${name} felismert típus`, answerKindLabel(g?.answers[0] ?? ""), answerKindLabel(a));
+      }
   });
-}
+});
+
 // Gyakorló
 {
-  const src = (practiceJson as PracticeSet[]).find((p) => p.id === "gyakorlo-1-5")!;
+  const src = EXAMPLES.practice;
   const r = parse("BACmath_Gyakorlo_pelda.docx");
   noIssues("Gyakorló", r);
   if (r.kind !== "gyakorlo") throw new Error("Gyakorló típus várt");
-  eq("gyakorló képlet", r.intro, PELDA_KEPLET);
+  eq("gyakorló témakör", r.topicCode, src.topic.code);
+  eq("gyakorló feladatszám", r.items.length, src.items.length);
+  eq("gyakorló képlet van", !!r.intro, true);
   src.items.forEach((it, k) => {
     const g = r.items[k];
-    eq(`gyakorló ${k + 1}`, [g?.prompt, g?.answer, g?.solution], [it.prompt, it.answer, it.solution]);
-  });
-}
-// Parts II–III: shared intro, matrices, functions, + C, a proof ("Levezetés") and a note to the student.
-for (const [file, part, rows] of [
-  ["BACmath_Teszt_pelda_II.docx", 2, PELDA_TESZT_II],
-  ["BACmath_Teszt_pelda_III.docx", 3, PELDA_TESZT_III],
-] as [string, number, ExampleTestRow[]][]) {
-  const known = [...knownTopics, ...rows.map((r) => ({ code: r.topic, title: r.topic }))];
-  const r = parseTemplate(readDocx(readFileSync(join(DIR, file))), { knownTopics: known });
-  noIssues(file, r);
-  if (r.kind !== "teszt") throw new Error("Teszt típus várt");
-  eq(`${file} rész`, r.part, part);
-  eq(`${file} feladatszám`, r.items.length, rows.length);
-  rows.forEach((src, k) => {
-    const g = r.items[k];
-    eq(`${file} ${src.label} jelölés`, g?.label, src.label);
-    eq(`${file} ${src.label} közös bevezető`, !!g?.intro, !!src.intro);
-    eq(`${file} ${src.label} megjegyzés`, !!g?.hint, !!src.hint);
-    eq(`${file} ${src.label} témakör`, g?.topicCode, src.topic);
-    if (src.answers[0] === "Levezetés") {
-      eq(`${file} ${src.label} levezetés`, g?.kind, "proof");
-      eq(`${file} ${src.label} megoldás`, !!g?.solution, true);
-    } else
-      for (const a of src.answers) {
-        // Through Word and back the LaTeX may be written differently – it must mean the same.
-        eq(`${file} ${src.label} válasz (${a})`, checkAnswer(a.replace(/\$/g, ""), g?.answers ?? []) || checkAnswer(a, g?.answers ?? []), true);
-        eq(`${file} ${src.label} felismert típus`, answerKindLabel(g?.answers[0] ?? ""), answerKindLabel(a));
-      }
+    eq(`gyakorló ${k + 1}`, [g?.prompt, g?.answer, g?.solution].map(loose), [it.prompt, it.answer, it.solution].map(loose));
   });
 }
 

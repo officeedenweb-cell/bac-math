@@ -150,6 +150,7 @@ export async function commitDocx(
       prompt: it.prompt,
       hint: it.hint,
       kind: it.kind,
+      distractors: it.distractors,
       answers: it.answers,
       solution: it.solution,
     })),

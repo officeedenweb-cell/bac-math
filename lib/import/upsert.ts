@@ -99,9 +99,10 @@ export interface TestItemInput {
   prompt: RichText;
   /** The teacher's note to the student. */
   hint?: RichText;
-  /** "proof": the student writes a derivation ("Igazold, hogy…"); no accepted answers. */
-  kind?: "proof";
+  /** "choice": multiple choice (answers[0] is the right option, `distractors` the wrong ones); "proof": a derivation; else typed. */
+  kind?: "choice" | "proof";
   answers: RichText[];
+  distractors?: RichText[];
   solution?: RichText;
 }
 
@@ -130,7 +131,12 @@ export async function upsertTestPart(
       prompt: x.prompt,
       hint: x.hint ?? null,
       kind: x.kind ?? "answer",
-      answers: x.answers.join("\n"),
+      // Multiple choice keeps its right option in "correct"; typed answers are one accepted form per line.
+      answers: x.kind === "choice" ? null : x.answers.join("\n"),
+      correct: x.kind === "choice" ? (x.answers[0] ?? "") : null,
+      wrong1: x.distractors?.[0] ?? null,
+      wrong2: x.distractors?.[1] ?? null,
+      wrong3: x.distractors?.[2] ?? null,
       solution: x.solution ?? null,
       ...(videoByLabel.has(label) ? { video: videoByLabel.get(label) } : {}),
       ...(noteByLabel.has(label) ? { note: noteByLabel.get(label) } : {}),
