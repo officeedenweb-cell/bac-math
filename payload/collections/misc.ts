@@ -1,4 +1,4 @@
-import { checkMediaBasics } from "../../lib/media-rules";
+import { checkMediaBasics, problemText } from "../../lib/media-rules";
 import type { CollectionConfig } from "payload";
 import { APIError, ValidationError, type CollectionBeforeChangeHook, type Endpoint } from "payload";
 import { resolveViewer } from "../../lib/access/viewer";
@@ -24,7 +24,7 @@ const LOCAL_MEDIA = !process.env.S3_BUCKET;
 const checkUploadedFile: CollectionBeforeChangeHook = ({ data }) => {
   if (data?.filename && data?.mimeType && typeof data.filesize === "number") {
     const problem = checkMediaBasics({ name: String(data.filename), type: String(data.mimeType), size: data.filesize });
-    if (problem) throw new APIError(`${problem.title} ${problem.steps.join(" ")}`, 400, undefined, true);
+    if (problem) throw new APIError(problemText(problem), 400, undefined, true);
   }
   return data;
 };
@@ -55,7 +55,8 @@ export const Media: CollectionConfig = {
   access: { read: () => true, create: isStaff, update: isStaff, delete: isStaff },
   upload: {
     staticDir: "public/media",
-    mimeTypes: ["video/mp4", "video/webm", "application/pdf", "image/*"],
+    // .mov / .m4v may be chosen: an H.264 one is renamed to .mp4 by the file check before upload.
+    mimeTypes: ["video/mp4", "video/webm", "video/quicktime", "video/x-m4v", "application/pdf", "image/*"],
   },
   hooks: {
     beforeChange: [refuseUploadOnServer, checkUploadedFile],
