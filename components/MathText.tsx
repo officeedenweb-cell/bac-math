@@ -4,11 +4,11 @@
  */
 import katex from "katex";
 import { Fragment } from "react";
-import { segments } from "@/lib/docx/rich";
+import { fixTextMath, segments } from "@/lib/docx/rich";
 import type { RichText } from "@/lib/content/types";
 
 function renderMath(latex: string, display: boolean) {
-  return katex.renderToString(latex, { displayMode: display, throwOnError: false, strict: "ignore", output: "html" });
+  return katex.renderToString(fixTextMath(latex), { displayMode: display, throwOnError: false, strict: "ignore", output: "html" });
 }
 
 /** Splits on `$$..$$` first so display math is detected, then inline segments. */

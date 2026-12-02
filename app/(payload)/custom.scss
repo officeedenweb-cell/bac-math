@@ -1423,3 +1423,16 @@ details.bm-video-group {
 .bm-proof-verdict__status.is-ok { color: var(--theme-success-600); }
 .bm-proof-verdict__status.is-bad { color: var(--theme-error-600); }
 .bm-result__item.is-pending { border-left-color: var(--theme-warning-500); }
+
+/* Media upload: the file check under the upload area */
+.bm-file-check { margin: 4px 0 12px; font-size: 13px; }
+.bm-file-check__error {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-error-300);
+  background: var(--theme-error-50);
+  color: var(--theme-error-750, var(--theme-text));
+  line-height: 1.5;
+}
+.bm-file-check__error ol { margin: 8px 0 0; padding-left: 20px; }
+.bm-file-check__error li { margin-top: 3px; }

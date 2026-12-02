@@ -5,6 +5,7 @@ import { TestItemLabel as TestItemLabel_90763764f27719f3ab46a4d9aaaa4a35 } from 
 import { QuizQuestionLabel as QuizQuestionLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
 import { PracticeItemLabel as PracticeItemLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
 import { ResultDetails as ResultDetails_7b398965377059f74632cf56fff893b1 } from '../../../payload/components/ResultDetails'
+import { MediaFileCheck as MediaFileCheck_2d4afbe9c40147abb164dd9b86adc867 } from '../../../payload/components/MediaFileCheck'
 import { TitleRowLabel as TitleRowLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
 import { BrandIcon as BrandIcon_9abc6a0eda54972459e8ec55822fafb2 } from '../../../payload/components/Brand'
 import { BrandLogo as BrandLogo_9abc6a0eda54972459e8ec55822fafb2 } from '../../../payload/components/Brand'
@@ -28,6 +29,7 @@ export const importMap = {
   "/payload/components/RowLabels#QuizQuestionLabel": QuizQuestionLabel_90763764f27719f3ab46a4d9aaaa4a35,
   "/payload/components/RowLabels#PracticeItemLabel": PracticeItemLabel_90763764f27719f3ab46a4d9aaaa4a35,
   "/payload/components/ResultDetails#ResultDetails": ResultDetails_7b398965377059f74632cf56fff893b1,
+  "/payload/components/MediaFileCheck#MediaFileCheck": MediaFileCheck_2d4afbe9c40147abb164dd9b86adc867,
   "/payload/components/RowLabels#TitleRowLabel": TitleRowLabel_90763764f27719f3ab46a4d9aaaa4a35,
   "/payload/components/Brand#BrandIcon": BrandIcon_9abc6a0eda54972459e8ec55822fafb2,
   "/payload/components/Brand#BrandLogo": BrandLogo_9abc6a0eda54972459e8ec55822fafb2,

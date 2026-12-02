@@ -88,3 +88,34 @@ export function stripNumbering(s: RichText): RichText {
 
 /** Compares answers ignoring whitespace and math delimiters (for duplicate detection). */
 export const answerKey = (s: RichText) => s.replace(/[\s$]|\\ |\\quad/g, "").toLowerCase();
+
+/**
+ * KaTeX cannot render math commands inside \text{…} ("\text{f : \mathbb{R} → R}" – a Word
+ * equation's "normal text" run, or a pasted formula): such a \text{…} is rendered as math.
+ * Plain words in \text{…} ("és", "ha") stay text.
+ */
+export function fixTextMath(latex: string): string {
+  let out = "";
+  let i = 0;
+  while (i < latex.length) {
+    const at = latex.indexOf("\\text{", i);
+    if (at < 0) break;
+    // Find the matching closing brace.
+    let depth = 0;
+    let end = at + 5;
+    for (; end < latex.length; end++) {
+      if (latex[end] === "\\") {
+        end++;
+        continue;
+      }
+      if (latex[end] === "{") depth++;
+      else if (latex[end] === "}" && --depth === 0) break;
+    }
+    const inner = latex.slice(at + 6, end);
+    // A math-only command inside (\mathbb, \frac, \to, \in …), but not text escapes like \textbackslash, \%, \{.
+    const hasMath = /\\(?!text)[A-Za-z]+/.test(inner);
+    out += latex.slice(i, at) + (hasMath ? `{${inner}}` : latex.slice(at, end + 1));
+    i = end + 1;
+  }
+  return out + latex.slice(i);
+}

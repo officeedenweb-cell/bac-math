@@ -1,3 +1,4 @@
+import { checkMediaBasics } from "../../lib/media-rules";
 import type { CollectionConfig } from "payload";
 import { APIError, ValidationError, type CollectionBeforeChangeHook, type Endpoint } from "payload";
 import { resolveViewer } from "../../lib/access/viewer";
@@ -18,6 +19,15 @@ import { revalidateHooks } from "../hooks/revalidate";
  * Supabase Storage instead – see payload.config.ts.)
  */
 const LOCAL_MEDIA = !process.env.S3_BUCKET;
+
+/** The same rules as in the admin's file check, in case a file gets past it (e.g. through the API). */
+const checkUploadedFile: CollectionBeforeChangeHook = ({ data }) => {
+  if (data?.filename && data?.mimeType && typeof data.filesize === "number") {
+    const problem = checkMediaBasics({ name: String(data.filename), type: String(data.mimeType), size: data.filesize });
+    if (problem) throw new APIError(`${problem.title} ${problem.steps.join(" ")}`, 400, undefined, true);
+  }
+  return data;
+};
 
 const refuseUploadOnServer: CollectionBeforeChangeHook = ({ req, data }) => {
   if (LOCAL_MEDIA && process.env.VERCEL && req.file) {
@@ -48,14 +58,18 @@ export const Media: CollectionConfig = {
     mimeTypes: ["video/mp4", "video/webm", "application/pdf", "image/*"],
   },
   hooks: {
-    beforeChange: [refuseUploadOnServer],
+    beforeChange: [refuseUploadOnServer, checkUploadedFile],
     // Point to the static copy (/media/<file>) instead of Payload's file route,
     // so the deployed site serves it from the CDN.
     afterRead: [
       ({ doc }) => (LOCAL_MEDIA && doc?.filename ? { ...doc, url: `/media/${encodeURIComponent(doc.filename)}` } : doc),
     ],
   },
-  fields: [{ name: "title", label: "Megnevezés", type: "text", required: true }],
+  fields: [
+    { name: "title", label: "Megnevezés", type: "text", required: true },
+    // Checks the chosen file at once (type, size, video codec) and explains what to do.
+    { name: "fileCheck", type: "ui", admin: { components: { Field: "/payload/components/MediaFileCheck#MediaFileCheck" } } },
+  ],
 };
 
 const pdfOnly = { mimeType: { equals: "application/pdf" } };
