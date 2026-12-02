@@ -58,6 +58,13 @@ export default buildConfig(
           },
         },
       }),
+      // Same upload, but through our handler that shows 0–100 % (payload/components/UploadWithProgress.tsx).
+      (config) => {
+        for (const p of config.admin?.components?.providers ?? [])
+          if (typeof p === "object" && p.path === "@payloadcms/storage-s3/client#S3ClientUploadHandler")
+            p.path = "/payload/components/UploadWithProgress#UploadWithProgress";
+        return config;
+      },
     ],
   }),
 );

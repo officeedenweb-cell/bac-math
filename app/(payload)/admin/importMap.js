@@ -14,11 +14,12 @@ import { WelcomeDashboard as WelcomeDashboard_85b72bc5c0d30238d51de444df4399a6 }
 import { LoginNote as LoginNote_9abc6a0eda54972459e8ec55822fafb2 } from '../../../payload/components/Brand'
 import { QuickNavLinks as QuickNavLinks_a5a81e128fc9b1203d38f671255eb51c } from '../../../payload/components/ImportNav'
 import { AdminFonts as AdminFonts_73534cd7a9ba868db13963a42f5a623d } from '../../../payload/components/AdminFonts'
-import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
+import { UploadWithProgress as UploadWithProgress_d64939a04e90eb0b45246732947089e6 } from '../../../payload/components/UploadWithProgress'
 import { UploadHubView as UploadHubView_7eca3d040fa5ab72fe5d5b19199065f6 } from '../../../payload/components/UploadHub'
 import { VideoManagerView as VideoManagerView_a80162b4ad764dc45efebcb81ecc9361 } from '../../../payload/components/VideoManager'
 import { TopicsOverviewView as TopicsOverviewView_ef3f41c30b663bfd8e06094ae3216cd1 } from '../../../payload/components/TopicsOverview'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -38,9 +39,10 @@ export const importMap = {
   "/payload/components/Brand#LoginNote": LoginNote_9abc6a0eda54972459e8ec55822fafb2,
   "/payload/components/ImportNav#QuickNavLinks": QuickNavLinks_a5a81e128fc9b1203d38f671255eb51c,
   "/payload/components/AdminFonts#AdminFonts": AdminFonts_73534cd7a9ba868db13963a42f5a623d,
-  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
+  "/payload/components/UploadWithProgress#UploadWithProgress": UploadWithProgress_d64939a04e90eb0b45246732947089e6,
   "/payload/components/UploadHub#UploadHubView": UploadHubView_7eca3d040fa5ab72fe5d5b19199065f6,
   "/payload/components/VideoManager#VideoManagerView": VideoManagerView_a80162b4ad764dc45efebcb81ecc9361,
   "/payload/components/TopicsOverview#TopicsOverviewView": TopicsOverviewView_ef3f41c30b663bfd8e06094ae3216cd1,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

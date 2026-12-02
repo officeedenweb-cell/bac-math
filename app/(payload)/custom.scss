@@ -1439,3 +1439,48 @@ details.bm-video-group {
 .bm-file-check__lead { font-weight: 600; margin-top: 8px !important; }
 .bm-file-check__error ul { margin: 4px 0 8px; padding-left: 20px; list-style: disc; }
 .bm-file-check__error li { margin-top: 3px; }
+
+/* Upload progress (payload/components/UploadWithProgress.tsx) */
+.bm-upload-progress {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-elevation-150);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  p {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--theme-elevation-600);
+  }
+}
+.bm-upload-progress__item + .bm-upload-progress__item {
+  margin-top: 10px;
+}
+.bm-upload-progress__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.bm-upload-progress__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bm-upload-progress__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--theme-elevation-150);
+  overflow: hidden;
+  div {
+    height: 100%;
+    background: var(--theme-success-500);
+    transition: width 0.2s;
+  }
+}
