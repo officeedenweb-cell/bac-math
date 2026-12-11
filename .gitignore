@@ -47,3 +47,4 @@ next-env.d.ts
 /public/media
 # Source videos: already uploaded to Supabase Storage, too large for Git
 /documents/videok/
+/documents/mentesek/

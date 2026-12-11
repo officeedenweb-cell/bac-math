@@ -9,6 +9,8 @@ import { hu } from "@payloadcms/translations/languages/hu";
 import type { Config, DatabaseAdapterObj, EmailAdapter, Plugin } from "payload";
 import { Groups } from "./collections/Groups";
 import { PracticeSets } from "./collections/PracticeSets";
+import { WeeklyPractice } from "./collections/WeeklyPractice";
+import { FlashcardDecks, FlashcardProgress } from "./collections/Flashcards";
 import { Quizzes } from "./collections/Quizzes";
 import { Tests } from "./collections/Tests";
 import { TopicGroups } from "./collections/TopicGroups";
@@ -19,6 +21,8 @@ import { importEndpoints } from "./endpoints/import";
 import { resultEndpoints } from "./endpoints/results";
 import { adminToolEndpoints } from "./endpoints/admin-tools";
 import { familyEndpoints } from "./endpoints/family";
+import { weeklyCronEndpoint } from "./endpoints/weekly";
+import { flashcardEndpoints } from "./endpoints/flashcards";
 import { Results } from "./collections/Results";
 import { SiteTexts } from "./globals/SiteTexts";
 
@@ -49,7 +53,8 @@ export function appConfig(opts: {
         providers: ["/payload/components/AdminFonts#AdminFonts"],
         beforeLogin: ["/payload/components/Brand#LoginNote"],
         // Everyday tasks first, then the content lists, then a link to the site.
-        beforeNavLinks: ["/payload/components/ImportNav#QuickNavLinks"],
+        // Then what needs regular attention (weekly practice, decks to review), with its state.
+        beforeNavLinks: ["/payload/components/ImportNav#QuickNavLinks", "/payload/components/WeeklyNav#WeeklyNav"],
         afterNavLinks: ["/payload/components/Brand#SiteNavLink"],
         beforeDashboard: ["/payload/components/Dashboard#WelcomeDashboard"],
         views: {
@@ -77,7 +82,7 @@ export function appConfig(opts: {
         },
       },
     },
-    endpoints: [...importEndpoints, ...resultEndpoints, ...adminToolEndpoints, ...familyEndpoints],
+    endpoints: [...importEndpoints, ...resultEndpoints, ...adminToolEndpoints, ...familyEndpoints, weeklyCronEndpoint, ...flashcardEndpoints],
     // Solution videos are 20–30 MB (Payload's default cap is 20 MB per file / 50 MB per request).
     upload: {
       limits: { fileSize: MAX_UPLOAD_BYTES },
@@ -91,12 +96,15 @@ export function appConfig(opts: {
       TopicGroups,
       Quizzes,
       PracticeSets,
+      WeeklyPractice,
+      FlashcardDecks,
       Resources,
       FormulaCategories,
       ExamSessions,
       ExamProfiles,
       Groups,
       Results,
+      FlashcardProgress,
       Users,
       Media,
     ],

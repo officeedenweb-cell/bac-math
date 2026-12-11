@@ -15,6 +15,16 @@ export interface PageHead {
   lead: string;
 }
 
+/** One package card (Ingyenes / Teljes csomag). An empty price shows "Hamarosan". */
+export interface PlanCard {
+  name: string;
+  price: string;
+  priceNote: string;
+  lead: string;
+  items: { text: string; soon?: boolean | null }[];
+  button: string;
+}
+
 export interface SiteTexts {
   home: {
     eyebrow: string;
@@ -43,6 +53,14 @@ export interface SiteTexts {
     offerItems: { text: string }[];
     offerRegister: string;
     offerLogin: string;
+  };
+  plans: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    free: PlanCard;
+    full: PlanCard;
+    note: string;
   };
   pages: { tests: PageHead; topics: PageHead; practice: PageHead; quizzes: PageHead; resources: PageHead; children: PageHead };
   legal: { consent: string; privacyTitle: string; privacyBody: string; termsTitle: string; termsBody: string };
@@ -148,6 +166,40 @@ export const SITE_TEXT_DEFAULTS: SiteTexts = {
     ],
     offerRegister: "Ingyenes regisztráció",
     offerLogin: "Már van fiókom",
+  },
+  plans: {
+    eyebrow: "Csomagok",
+    title: "Válaszd ki, hogyan készülsz",
+    lead: "Regisztrálj ingyen, és kezdd el a felkészülést. Ha mindenre szükséged van, a Teljes csomag mindent megnyit.",
+    free: {
+      name: "Ingyenes",
+      price: "0 lej",
+      priceNote: "regisztrációval",
+      lead: "Ismerkedj meg az oldallal, és gyakorolj az ingyenes anyagokból.",
+      items: [
+        { text: "Az ingyenesnek jelölt próbatételek, kiértékeléssel" },
+        { text: "Témakörök, gyakorló feladatok és ellenőrző kvízek" },
+        { text: "Vegyes gyakorlás véletlen kérdésekkel" },
+        { text: "Képletgyűjtemény és korábbi érettségi tételek PDF-ben" },
+        { text: "Az eredményeid mentése" },
+      ],
+      button: "Ingyenes regisztráció",
+    },
+    full: {
+      name: "Teljes csomag",
+      price: "",
+      priceNote: "Az árat hamarosan közöljük.",
+      lead: "Minden, ami a sikeres érettségihez kell – egy helyen.",
+      items: [
+        { text: "Minden, ami az Ingyenes csomagban" },
+        { text: "Az összes próbatétel és témakör" },
+        { text: "Megoldóvideó minden feladathoz" },
+        { text: "Heti gyakorló – minden héten új feladatsor" },
+        { text: "Képletkártyák – tanuld meg játékosan a képleteket", soon: true },
+      ],
+      button: "Hamarosan",
+    },
+    note: "A tanárod csoportjában lévő diákok a Teljes csomagot ingyen kapják meg.",
   },
   pages: {
     tests: {

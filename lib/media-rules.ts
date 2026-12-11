@@ -20,7 +20,11 @@ export interface MediaProblem {
   after?: string;
 }
 
+/** Free online converter (any video → MP4), for any computer. */
+export const CONVERTER_URL = "https://cloudconvert.com/mp4-converter";
+
 const CONVERT_OPTIONS = [
+  `Online, bármilyen gépen: ${CONVERTER_URL} → Select File → a csavarkulcs ikonnál Video Codec = x264 (ez fontos, különben H.265 marad!) és Resolution = 1280x720 → Convert → Download.`,
   "Macen: nyisd meg a videót a QuickTime Playerben → Fájl → Exportálás → 720p.",
   "Windowson: bármilyen videószerkesztővel vagy -konvertálóval, MP4 formátumban, 720p felbontásban (pl. a Windows beépített Clipchamp programjában: Exportálás → 720p).",
 ];
@@ -77,10 +81,10 @@ export function checkVideoCodec(bytes: Uint8Array): MediaProblem | null {
   };
   if ((has("hvc1") || has("hev1")) && !has("avc1"))
     return {
-      title: "Ez a videó HEVC (H.265) kódolású – az iPhone alapbeállítása. Safariban lejátszható, de Chrome-ban és Firefoxban sok gépen fekete marad.",
+      title: "Ez a videó HEVC (H.265) kódolású – az iPad és az iPhone alapbeállítása (a képernyőfelvétel is ilyen). Safariban lejátszható, de Firefoxban és sok Windowsos gépen fekete marad.",
       lead: "Alakítsd át 720p felbontásra – ez minden böngészőben lejátszható formátumot készít:",
       options: CONVERT_OPTIONS,
-      after: `${AFTER} A következő felvételekhez állítsd át az iPhone-t: Beállítások → Kamera → Formátumok → „Leginkább kompatibilis”.`,
+      after: `${AFTER} Hogy a következő felvételeket ne kelljen átalakítani, állítsd át egyszer az iPadet / iPhone-t: Beállítások → Kamera → Formátumok → „Leginkább kompatibilis”. Ez a képernyőfelvételre is vonatkozik.`,
     };
   return null;
 }

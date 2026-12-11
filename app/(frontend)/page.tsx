@@ -8,6 +8,9 @@ import { getAllQuizzes, getPracticeSetsForTopic, getTests, getTopicGroups, getTo
 import { getSiteTexts } from "@/lib/data/site-texts";
 import { fillText, type FeatureLink } from "@/lib/content/site-texts";
 import { IconTile, type IconName } from "@/components/Icon";
+import { Plans } from "@/components/Plans";
+import { DailyPractice } from "@/components/practice/DailyPractice";
+import { Suspense } from "react";
 
 export default async function Home() {
   const [topics, groups, tests, quizzes, texts] = await Promise.all([getTopics(), getTopicGroups(), getTests(), getAllQuizzes(), getSiteTexts()]);
@@ -116,6 +119,11 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Weekly practice + flashcards: the daily habit, first thing after the hero (depends on today: streamed in). */}
+      <Suspense fallback={null}>
+        <DailyPractice />
+      </Suspense>
+
       {/* Numbers */}
       {stats.length > 0 && (
         <section className="border-b border-line bg-paper">
@@ -129,6 +137,7 @@ export default async function Home() {
           </ul>
         </section>
       )}
+
 
       {/* Everything you can do */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -204,8 +213,20 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Packages */}
+      <section id="csomagok" className="border-y border-line bg-white">
+        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+          <div className="text-center">
+            <p className="eyebrow">{texts.plans.eyebrow}</p>
+            <h2 className="mt-1 font-display text-2xl font-bold text-navy-800 sm:text-3xl">{texts.plans.title}</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-muted">{texts.plans.lead}</p>
+          </div>
+          <Plans texts={texts.plans} />
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="flex flex-col items-center gap-6 rounded-3xl bg-navy-800 px-6 py-12 text-center text-white sm:px-12">
           <Image src="/logo.png" alt="" width={72} height={72} className="rounded-2xl bg-white p-1" />
           <ViewerSwitch

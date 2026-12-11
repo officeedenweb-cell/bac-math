@@ -31,6 +31,9 @@ export function LockedNotice() {
       text="Ezt az anyagot a teljes csomag vagy a tanárod által adott hozzáférés nyitja meg. Ha a tanárod felvett egy csoportba, lépj be azzal az e-mail címmel, amelyre a meghívót kaptad."
       actions={
         <>
+          <Link href="/csomagok" className="btn-primary">
+            Csomagok
+          </Link>
           <Link href="/probatetelek" className="btn-secondary">
             Vissza a próbatételekhez
           </Link>

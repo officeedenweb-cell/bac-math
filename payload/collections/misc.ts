@@ -235,6 +235,7 @@ export const Users: CollectionConfig = {
     beforeDelete: [
       async ({ id, req }) => {
         await req.payload.delete({ collection: "results", where: { user: { equals: id } }, overrideAccess: true, req });
+        await req.payload.delete({ collection: "flashcard-progress", where: { user: { equals: id } }, overrideAccess: true, req });
       },
     ],
     // Setting a password through a reset/invite link also satisfies "must change password".
@@ -285,6 +286,17 @@ export const Users: CollectionConfig = {
         { label: "Diák", value: "student" },
         { label: "Szülő", value: "parent" },
       ],
+    },
+    {
+      name: "weeklyReminder",
+      label: "Heti gyakorló emlékeztető e-mailben",
+      type: "checkbox",
+      defaultValue: true,
+      access: { update: isAdminField },
+      admin: {
+        condition: (data) => data?.role === "admin",
+        description: "Vasárnap e-mail, ha a jövő hétre még nincs kiválasztva heti gyakorló.",
+      },
     },
     {
       name: "children",

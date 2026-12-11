@@ -46,6 +46,22 @@ export function PracticeItemLabel() {
   );
 }
 
+type FlashcardRow = { front?: string; back?: string };
+
+/** "3. A másodfokú egyenlet megoldóképlete → x₁,₂ = …" */
+export function FlashcardLabel() {
+  const { data, rowNumber } = useRowLabel<FlashcardRow>();
+  return (
+    <span className="bm-row-label">
+      <b>{(rowNumber ?? 0) + 1}.</b> {plainExcerpt(data?.front) || <i>(üres kártya)</i>}
+      {data?.back ? (
+        <span className="bm-row-label__answer">→ {plainExcerpt(data.back, 28)}</span>
+      ) : (
+        <span className="bm-row-label__missing">nincs hátoldal</span>
+      )}
+    </span>
+  );
+}
 
 /** "I/3. ✓ „-35”" – one answered item of a saved result. */
 /** Array rows with a "title" field (home page cards, steps): show the title. */

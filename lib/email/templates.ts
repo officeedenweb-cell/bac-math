@@ -129,3 +129,27 @@ export function parentLinkedEmail(opts: { child: string }) {
   );
   return { subject, text, html };
 }
+
+/** Sunday reminder to the teacher: next week's practice set is not chosen yet. */
+export function weeklyReminderEmail(opts: { weekLabel: string }) {
+  const url = `${siteUrl()}/admin/collections/weekly-practice/create`;
+  const subject = `Heti gyakorló: válaszd ki a jövő hetit (${opts.weekLabel})`;
+  const fallback = "Ha nem választasz, hétfő reggel a rendszer véletlenszerűen kiválaszt egyet a gyakorló feladatsorok közül.";
+  const text = [
+    "Szia!",
+    "",
+    `A jövő hétre (${opts.weekLabel}) még nincs kiválasztva heti gyakorló.`,
+    fallback,
+    "",
+    "Kiválasztás:",
+    url,
+  ].join("\n");
+  const html = layout(
+    "Válaszd ki a jövő heti gyakorlót",
+    `<p>Szia!</p>
+<p>A jövő hétre (<strong>${esc(opts.weekLabel)}</strong>) még nincs kiválasztva heti gyakorló.</p>
+<p>${esc(fallback)}</p>
+${button(url, "Heti gyakorló kiválasztása")}`,
+  );
+  return { subject, text, html };
+}

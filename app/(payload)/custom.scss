@@ -1484,3 +1484,145 @@ details.bm-video-group {
     transition: width 0.2s;
   }
 }
+
+/* Sidebar: "Heti teendők" box (payload/components/WeeklyNav.tsx) – stands out from the plain lists. */
+.bm-weeklynav {
+  display: grid;
+  gap: 6px;
+  margin: -4px 0 18px;
+  padding: 10px;
+  border: 1px solid var(--bm-teal);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--bm-teal-soft);
+}
+.bm-weeklynav__title {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bm-teal);
+}
+.bm-weeklynav__item {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  text-decoration: none;
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--bm-teal);
+  }
+}
+.bm-weeklynav__name {
+  font-weight: 700;
+}
+.bm-weeklynav__new {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #f4c430;
+  color: #1b365d;
+}
+.bm-weeklynav__state {
+  font-size: 12px;
+  line-height: 1.35;
+  &.is-ok {
+    color: var(--bm-teal);
+  }
+  &.is-todo {
+    font-weight: 600;
+    color: #b45309;
+  }
+  &.is-wait {
+    color: var(--theme-elevation-600);
+  }
+}
+html[data-theme="dark"] .bm-weeklynav__state.is-todo {
+  color: #fbbf24;
+}
+
+/* "Hogyan tölts fel videót?" guide (payload/components/VideoUploadGuide.tsx) */
+.bm-guide {
+  margin: 8px 0 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--bm-teal);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--bm-teal-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--bm-teal);
+  }
+  ol {
+    margin: 10px 0 6px;
+    padding-left: 20px;
+  }
+  ol > li {
+    margin-bottom: 6px;
+  }
+  ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+  }
+  a {
+    font-weight: 700;
+    color: var(--bm-teal);
+    text-decoration: underline;
+  }
+}
+.bm-guide__steps {
+  color: var(--theme-elevation-700);
+}
+.bm-guide__tip {
+  margin: 4px 0 0;
+  color: var(--theme-elevation-700);
+}
+.bm-file-check__error a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* In-browser video conversion (payload/components/MediaFileCheck.tsx, lib/video-convert.ts) */
+.bm-convert {
+  margin: 8px 0 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--bm-teal);
+  border-radius: 8px;
+  background: var(--bm-teal-soft);
+  p {
+    margin: 0 0 6px;
+  }
+}
+.bm-convert__bar {
+  height: 8px;
+  margin: 6px 0 8px;
+  border-radius: 4px;
+  background: var(--theme-elevation-150);
+  overflow: hidden;
+  div {
+    height: 100%;
+    background: var(--bm-teal);
+    transition: width 0.2s;
+  }
+}
+.bm-convert--done {
+  font-weight: 600;
+  color: var(--bm-teal);
+}
+.bm-guide__more {
+  margin-top: 4px;
+  summary {
+    font-weight: 600;
+    color: var(--theme-elevation-700);
+  }
+}

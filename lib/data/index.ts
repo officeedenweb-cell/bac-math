@@ -183,6 +183,7 @@ export const getTest = async (number: number) => (await snapshot()).tests.find((
 export const getQuizzesForTopic = async (topicId: string) => (await snapshot()).quizzes.filter((q) => q.topicId === topicId);
 export const getPracticeSetsForTopic = async (topicId: string) =>
   (await snapshot()).practice.filter((p) => p.topicId === topicId);
+export const getPracticeSet = async (id: string) => (await snapshot()).practice.find((p) => p.id === id) ?? null;
 export const getQuiz = async (topicId: string, quizId: string) =>
   (await snapshot()).quizzes.find((q) => q.topicId === topicId && q.id === quizId) ?? null;
 export const getAllQuizzes = async () => (await snapshot()).quizzes;

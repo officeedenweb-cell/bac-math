@@ -4,6 +4,7 @@ import { MathField as MathField_2e0d5f67a28391448bbdc1a3f4e434f5 } from '../../.
 import { TestItemLabel as TestItemLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
 import { QuizQuestionLabel as QuizQuestionLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
 import { PracticeItemLabel as PracticeItemLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
+import { FlashcardLabel as FlashcardLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
 import { ResultDetails as ResultDetails_7b398965377059f74632cf56fff893b1 } from '../../../payload/components/ResultDetails'
 import { MediaFileCheck as MediaFileCheck_2d4afbe9c40147abb164dd9b86adc867 } from '../../../payload/components/MediaFileCheck'
 import { TitleRowLabel as TitleRowLabel_90763764f27719f3ab46a4d9aaaa4a35 } from '../../../payload/components/RowLabels'
@@ -13,6 +14,7 @@ import { SiteNavLink as SiteNavLink_9abc6a0eda54972459e8ec55822fafb2 } from '../
 import { WelcomeDashboard as WelcomeDashboard_85b72bc5c0d30238d51de444df4399a6 } from '../../../payload/components/Dashboard'
 import { LoginNote as LoginNote_9abc6a0eda54972459e8ec55822fafb2 } from '../../../payload/components/Brand'
 import { QuickNavLinks as QuickNavLinks_a5a81e128fc9b1203d38f671255eb51c } from '../../../payload/components/ImportNav'
+import { WeeklyNav as WeeklyNav_09c86c37792d3d0b92e042a2dc569490 } from '../../../payload/components/WeeklyNav'
 import { AdminFonts as AdminFonts_73534cd7a9ba868db13963a42f5a623d } from '../../../payload/components/AdminFonts'
 import { UploadWithProgress as UploadWithProgress_d64939a04e90eb0b45246732947089e6 } from '../../../payload/components/UploadWithProgress'
 import { UploadHubView as UploadHubView_7eca3d040fa5ab72fe5d5b19199065f6 } from '../../../payload/components/UploadHub'
@@ -29,6 +31,7 @@ export const importMap = {
   "/payload/components/RowLabels#TestItemLabel": TestItemLabel_90763764f27719f3ab46a4d9aaaa4a35,
   "/payload/components/RowLabels#QuizQuestionLabel": QuizQuestionLabel_90763764f27719f3ab46a4d9aaaa4a35,
   "/payload/components/RowLabels#PracticeItemLabel": PracticeItemLabel_90763764f27719f3ab46a4d9aaaa4a35,
+  "/payload/components/RowLabels#FlashcardLabel": FlashcardLabel_90763764f27719f3ab46a4d9aaaa4a35,
   "/payload/components/ResultDetails#ResultDetails": ResultDetails_7b398965377059f74632cf56fff893b1,
   "/payload/components/MediaFileCheck#MediaFileCheck": MediaFileCheck_2d4afbe9c40147abb164dd9b86adc867,
   "/payload/components/RowLabels#TitleRowLabel": TitleRowLabel_90763764f27719f3ab46a4d9aaaa4a35,
@@ -38,6 +41,7 @@ export const importMap = {
   "/payload/components/Dashboard#WelcomeDashboard": WelcomeDashboard_85b72bc5c0d30238d51de444df4399a6,
   "/payload/components/Brand#LoginNote": LoginNote_9abc6a0eda54972459e8ec55822fafb2,
   "/payload/components/ImportNav#QuickNavLinks": QuickNavLinks_a5a81e128fc9b1203d38f671255eb51c,
+  "/payload/components/WeeklyNav#WeeklyNav": WeeklyNav_09c86c37792d3d0b92e042a2dc569490,
   "/payload/components/AdminFonts#AdminFonts": AdminFonts_73534cd7a9ba868db13963a42f5a623d,
   "/payload/components/UploadWithProgress#UploadWithProgress": UploadWithProgress_d64939a04e90eb0b45246732947089e6,
   "/payload/components/UploadHub#UploadHubView": UploadHubView_7eca3d040fa5ab72fe5d5b19199065f6,

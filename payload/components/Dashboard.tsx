@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Payload, TypedUser } from "payload";
 import { EXAM_PARTS, partLabel } from "../../lib/content/types";
 import { PRACTICE_TARGET, testItemHref } from "./links";
+import { addDays, localWeekday, weekKeyOf, weekLabel } from "../../lib/weekly";
 
 /** Server-side, per request (the dashboard is never cached). */
 const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
@@ -9,6 +10,8 @@ const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 10
 const ACTIONS = [
   { href: "/admin/feltoltes?mit=kviz", icon: "✓", title: "Kvíz feltöltése" },
   { href: "/admin/feltoltes?mit=gyakorlo", icon: "✎", title: "Gyakorló feladatok" },
+  { href: "/admin/collections/weekly-practice", icon: "★", title: "Heti gyakorló" },
+  { href: "/admin/collections/flashcard-decks", icon: "▣", title: "Képletkártyák" },
   { href: "/admin/feltoltes?mit=teszt", icon: "▤", title: "Próbatétel feltöltése" },
   { href: "/admin/megoldovideok", icon: "▶", title: "Videók" },
   { href: "/admin/temakorok-attekintes", icon: "▦", title: "Témakörök áttekintése" },
@@ -36,6 +39,11 @@ export async function WelcomeDashboard({ payload, user }: { payload: Payload; us
     payload.count({ collection: "groups", overrideAccess: true }),
     payload.count({ collection: "results", where: { createdAt: { greater_than: daysAgo(7) } }, overrideAccess: true }),
   ]);
+  // Heti gyakorló: this week and next week.
+  const thisWeek = weekKeyOf(new Date());
+  const nextWeek = addDays(thisWeek, 7);
+  const weeklyEntries = await payload.find({ collection: "weekly-practice", where: { week: { in: [thisWeek, nextWeek] } }, ...all });
+  const weekSet = (w: string) => weeklyEntries.docs.some((e) => e.week === w);
   const idOf = (v: unknown) => Number(v && typeof v === "object" && "id" in v ? (v as { id: number }).id : v);
 
   const questionCount = quizzes.docs.reduce((n, q) => n + (q.questions?.length ?? 0), 0);
@@ -143,6 +151,18 @@ export async function WelcomeDashboard({ payload, user }: { payload: Payload; us
   // An exam paper has its PDFs in four fields (paper HU/RO, barem RO/HU), not in "file".
   if (!resources.docs.some((r) => r.kind === "past-exam" && (r.subjectHu || r.subjectRo || r.baremRo || r.baremHu)))
     todos.push({ text: "Nincs feltöltött korábbi érettségi tétel (PDF)", href: "/admin/collections/resources" });
+  // Heti gyakorló: this week, then (from Thursday on) the coming week.
+  if (!weekSet(thisWeek))
+    todos.push({ text: `Heti gyakorló: az e heti (${weekLabel(thisWeek)}) még nincs kiválasztva`, href: "/admin/collections/weekly-practice/create" });
+  else if (localWeekday(new Date()) >= 3 && !weekSet(nextWeek))
+    todos.push({ text: `Heti gyakorló: válaszd ki a jövő hetit (${weekLabel(nextWeek)})`, href: "/admin/collections/weekly-practice/create" });
+  const draftDecks = await payload.find({ collection: "flashcard-decks", where: { status: { equals: "draft" } }, ...all, select: { title: true } });
+  if (draftDecks.docs.length)
+    todos.push({
+      text: `${draftDecks.docs.length} képletkártya-pakli vázlat: nézd át, és állítsd „Közzétéve” állapotra`,
+      detail: examples(draftDecks.docs.map((d) => d.title)),
+      href: "/admin/collections/flashcard-decks?where[status][equals]=draft",
+    });
   if (!groups.totalDocs) todos.push({ text: "Még nincs diákcsoport – add hozzá a diákjaid e-mail címét", href: "/admin/collections/groups/create" });
 
   // Empty parts last: until parts II–III have content, students see them as "hamarosan".

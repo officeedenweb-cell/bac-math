@@ -45,6 +45,55 @@ const pageHead = (name: string, label: string, d: { eyebrow: string; title: stri
   ],
 });
 
+const planCard = (name: "free" | "full", label: string): Field => {
+  const d = D.plans[name];
+  return {
+    name,
+    label,
+    type: "group",
+    fields: [
+      {
+        type: "row",
+        fields: [
+          { ...(text("name", "Név", d.name) as object), admin: { width: "34%" } } as Field,
+          {
+            ...(text("price", "Ár", d.price) as object),
+            admin: { width: "33%", description: "Pl. „49 lej / hónap”. Üresen: „Hamarosan” jelenik meg." },
+          } as Field,
+          { ...(text("priceNote", "Megjegyzés az ár alatt", d.priceNote) as object), admin: { width: "33%" } } as Field,
+        ],
+      },
+      area("lead", "Rövid leírás", d.lead, 2),
+      {
+        name: "items",
+        label: "Mit tartalmaz (lista)",
+        type: "array",
+        defaultValue: d.items,
+        fields: [
+          {
+            type: "row",
+            fields: [
+              { name: "text", label: "Pont", type: "text", required: true, admin: { width: "75%" } },
+              {
+                name: "soon",
+                label: "„Hamarosan” jelölés",
+                type: "checkbox",
+                admin: { width: "25%", style: { alignSelf: "center" } },
+              },
+            ],
+          },
+        ],
+      },
+      text(
+        "button",
+        "Gomb felirata",
+        d.button,
+        name === "free" ? "A regisztrációra visz." : "Amíg nincs online fizetés, a gomb nem kattintható: írj ide pl. „Hamarosan”.",
+      ),
+    ],
+  };
+};
+
 const ICONS = [
   { label: "Lap (próbatétel)", value: "test" },
   { label: "Céltábla (hibajelző)", value: "target" },
@@ -80,7 +129,7 @@ export const SiteTexts: GlobalConfig = {
   hooks: { afterChange: [revalidateSite] },
   fields: [
     helpPanel("help", [
-      "A szövegek fülekre vannak bontva: Kezdőlap, Próbatétel, Oldalak fejléce, Jogi szövegek.",
+      "A szövegek fülekre vannak bontva: Kezdőlap, Próbatétel, Csomagok, Oldalak fejléce, Jogi szövegek.",
       "Kapcsos zárójelben lévő szót (pl. {próbatétel}) ne írj át: a weboldal a helyére a valódi adatot írja.",
       "A jogi szövegekben: „## ” kezdetű sor = alcím, „- ” kezdetű sor = felsorolás, üres sor = új bekezdés.",
     ]),
@@ -180,6 +229,24 @@ export const SiteTexts: GlobalConfig = {
                 { ...(text("offerLogin", "Gomb: belépés", D.test.offerLogin) as object), admin: { width: "50%" } } as Field,
               ],
             },
+          ],
+        },
+        {
+          name: "plans",
+          label: "Csomagok",
+          description: "A Csomagok oldal és a kezdőlap csomag-szakaszának szövegei.",
+          fields: [
+            {
+              type: "row",
+              fields: [
+                { ...(text("eyebrow", "Kis felirat a cím fölött", D.plans.eyebrow) as object), admin: { width: "40%" } } as Field,
+                { ...(text("title", "Cím", D.plans.title) as object), admin: { width: "60%" } } as Field,
+              ],
+            },
+            area("lead", "Bevezető", D.plans.lead, 2),
+            planCard("free", "Ingyenes csomag"),
+            planCard("full", "Teljes csomag"),
+            area("note", "Megjegyzés a kártyák alatt", D.plans.note, 2),
           ],
         },
         {

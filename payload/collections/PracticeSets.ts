@@ -27,6 +27,10 @@ export const PracticeSets: CollectionConfig = {
     { name: "title", label: "Cím", type: "text", required: true, admin: { description: "Ezt látja a diák a feladatsor fölött." } },
     topicField,
     accessField,
+    // No longer used (the weekly practice picks from every set). Kept hidden only so the
+    // deployed older version, which still reads this column, keeps working until the next deploy.
+    // After that deploy: delete this field and drop the column (practice_sets.weekly).
+    { name: "weekly", type: "checkbox", defaultValue: false, index: true, admin: { hidden: true } },
     mathField("intro", "Képlet / bevezető (nem kötelező)", { rows: 2, description: false }),
     {
       name: "items",

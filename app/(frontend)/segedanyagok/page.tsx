@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Protected } from "@/components/auth/Protected";
 import { Container, PageHeader } from "@/components/layout/PageHeader";
 import { getResources } from "@/lib/data";
@@ -33,7 +34,13 @@ export default async function ResourcesPage() {
           <div className="space-y-12">
             <section id="kepletgyujtemeny" className="scroll-mt-24">
               <h2 className="font-display text-2xl font-bold text-navy-800">Képletgyűjtemény</h2>
-              <p className="mt-1 text-sm text-muted">Témakörönként egy-egy PDF – letöltheted vagy kinyomtathatod.</p>
+              <p className="mt-1 text-sm text-muted">
+                Témakörönként egy-egy PDF – letöltheted vagy kinyomtathatod. A képleteket{" "}
+                <Link href="/kepletkartyak" className="font-semibold text-teal-700 hover:underline">
+                  képletkártyákkal
+                </Link>{" "}
+                is begyakorolhatod.
+              </p>
               <div className="mt-6 grid gap-8 md:grid-cols-2">
                 {[...categories.map((c) => ({ title: c.title, items: formulas.filter((r) => r.category?.id === c.id) })), { title: "Egyéb", items: formulas.filter((r) => !r.category) }]
                   .filter((g) => g.items.length)

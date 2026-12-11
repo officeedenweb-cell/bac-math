@@ -1,3 +1,4 @@
+import { VideoUploadGuide } from "./VideoUploadGuide";
 import type { AdminViewServerProps } from "payload";
 import { EXAM_PARTS, ordinalLabel, partLabel } from "../../lib/content/types";
 import type { Media } from "../../payload-types";
@@ -108,6 +109,7 @@ export async function VideoManagerView(props: AdminViewServerProps) {
         </>
       }
     >
+      <VideoUploadGuide />
       <p className="bm-summary">
         Témakörök: {topicRows.length - missingTopics} / {topicRows.length} videó · Próbatétel-feladatok: {itemRows.length - missingItems} /{" "}
         {itemRows.length} megoldóvideó

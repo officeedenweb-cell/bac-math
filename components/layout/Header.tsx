@@ -29,6 +29,17 @@ function buildMenus(nav: NavData): Menu[] {
       href: "/temakorok",
       items: [
         {
+          href: "/heti-gyakorlo",
+          label: (
+            <>
+              <span className="mr-2 inline-flex w-8 justify-center text-teal-700">
+                <Icon name="pencil" size={18} />
+              </span>
+              Heti gyakorló – minden héten új feladatsor
+            </>
+          ),
+        },
+        {
           href: "/gyakorlas",
           label: (
             <>
@@ -71,6 +82,7 @@ function buildMenus(nav: NavData): Menu[] {
       items: [
         { href: "/segedanyagok#kepletgyujtemeny", label: "Képletgyűjtemény" },
         { href: "/segedanyagok#erettsegi-tetelek", label: "Korábbi érettségi tételek" },
+        { href: "/kepletkartyak", label: "Képletkártyák – tanuld meg a képleteket" },
       ],
     },
   ];
@@ -116,6 +128,15 @@ function HeaderView({ nav, pathname }: { nav: NavData; pathname: string }) {
           {menus.map((m) => (
             <Dropdown key={m.id} menu={m} active={pathname.startsWith(m.href)} />
           ))}
+          <Link
+            href="/csomagok"
+            // From lg up only: on tablets the header has no room for it (it is in the mobile menu and the footer).
+            className={`hidden rounded-lg px-3 py-2 text-sm font-semibold transition lg:inline-flex ${
+              pathname.startsWith("/csomagok") ? "bg-navy-50 text-navy-800" : "text-muted hover:text-navy-800"
+            }`}
+          >
+            Csomagok
+          </Link>
         </nav>
 
         <div className="ml-auto hidden items-center gap-3 md:flex">
@@ -209,6 +230,13 @@ function HeaderView({ nav, pathname }: { nav: NavData; pathname: string }) {
                 </ul>
               </details>
             ))}
+            <Link
+              href="/csomagok"
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-lg px-3 py-3 font-semibold text-navy-800"
+            >
+              Csomagok
+            </Link>
           </nav>
           <div className="mt-3">
             {viewer === undefined ? null : user ? (

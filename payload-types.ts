@@ -72,12 +72,15 @@ export interface Config {
     'topic-groups': TopicGroup;
     quizzes: Quiz;
     'practice-sets': PracticeSet;
+    'weekly-practice': WeeklyPractice;
+    'flashcard-decks': FlashcardDeck;
     resources: Resource;
     'formula-categories': FormulaCategory;
     'exam-sessions': ExamSession;
     'exam-profiles': ExamProfile;
     groups: Group;
     results: Result;
+    'flashcard-progress': FlashcardProgress;
     users: User;
     media: Media;
     'payload-kv': PayloadKv;
@@ -103,12 +106,15 @@ export interface Config {
     'topic-groups': TopicGroupsSelect<false> | TopicGroupsSelect<true>;
     quizzes: QuizzesSelect<false> | QuizzesSelect<true>;
     'practice-sets': PracticeSetsSelect<false> | PracticeSetsSelect<true>;
+    'weekly-practice': WeeklyPracticeSelect<false> | WeeklyPracticeSelect<true>;
+    'flashcard-decks': FlashcardDecksSelect<false> | FlashcardDecksSelect<true>;
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
     'formula-categories': FormulaCategoriesSelect<false> | FormulaCategoriesSelect<true>;
     'exam-sessions': ExamSessionsSelect<false> | ExamSessionsSelect<true>;
     'exam-profiles': ExamProfilesSelect<false> | ExamProfilesSelect<true>;
     groups: GroupsSelect<false> | GroupsSelect<true>;
     results: ResultsSelect<false> | ResultsSelect<true>;
+    'flashcard-progress': FlashcardProgressSelect<false> | FlashcardProgressSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -476,6 +482,7 @@ export interface PracticeSet {
    * Az ingyenes fiókkal rendelkező diákok csak az „Ingyenes” tartalmat látják.
    */
   access: 'free' | 'premium';
+  weekly?: boolean | null;
   intro?: string | null;
   items?:
     | {
@@ -489,6 +496,89 @@ export interface PracticeSet {
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Minden hétre egy gyakorló feladatsor, a diákok a kezdőlapon és a „Heti gyakorló” oldalon látják. Ha egy hétre nem választasz, hétfőn a rendszer véletlenszerűen választ egyet az összes gyakorló feladatsor közül.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weekly-practice".
+ */
+export interface WeeklyPractice {
+  id: number;
+  /**
+   * Bármelyik napja jó: a hétfőtől vasárnapig tartó hét lesz belőle.
+   */
+  weekStart: string;
+  /**
+   * Bármelyik gyakorló feladatsor választható.
+   */
+  practiceSet: number | PracticeSet;
+  /**
+   * Pl. „Ezen a héten a logaritmusokat ismételjük – a 3. feladat nehezebb!” A feladatsor fölött jelenik meg.
+   */
+  note?: string | null;
+  week?: string | null;
+  title?: string | null;
+  /**
+   * Erre a hétre nem volt kiválasztva semmi, ezért a rendszer választott. Ha átírod a feladatsort, ez a jelzés eltűnik.
+   */
+  auto?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Képletkártya-paklik. A diák a kártya elejét látja, megfordítja, és jelzi, hogy tudta-e. Amit nem tudott, azt hamarabb visszakapja.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "flashcard-decks".
+ */
+export interface FlashcardDeck {
+  id: number;
+  /**
+   * Pl. „Logaritmusok”. Ezt látja a diák.
+   */
+  title: string;
+  description?: string | null;
+  cards?:
+    | {
+        front: string;
+        back: string;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  status: 'draft' | 'published';
+  /**
+   * A Képletkártyák oldalon ezek szerint csoportosítjuk a paklikat (ugyanazok, mint a képletgyűjteményeknél).
+   */
+  category?: (number | null) | FormulaCategory;
+  /**
+   * Kisebb szám előrébb kerül.
+   */
+  order?: number | null;
+  /**
+   * A képletkártyák a Teljes csomag részei; egy-egy paklit ingyenessé tehetsz kedvcsinálónak.
+   */
+  access: 'free' | 'premium';
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A képletgyűjtemények csoportjai a Segédanyagok oldalon (pl. „9–10. osztály: algebra”).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "formula-categories".
+ */
+export interface FormulaCategory {
+  id: number;
+  title: string;
+  /**
+   * Kisebb szám van előrébb.
+   */
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -535,22 +625,6 @@ export interface Resource {
    * Az ingyenes fiókkal rendelkező diákok csak az „Ingyenes” tartalmat látják.
    */
   access: 'free' | 'premium';
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * A képletgyűjtemények csoportjai a Segédanyagok oldalon (pl. „9–10. osztály: algebra”).
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "formula-categories".
- */
-export interface FormulaCategory {
-  id: number;
-  title: string;
-  /**
-   * Kisebb szám van előrébb.
-   */
-  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -666,6 +740,10 @@ export interface User {
   name?: string | null;
   role: 'admin' | 'student' | 'parent';
   /**
+   * Vasárnap e-mail, ha a jövő hétre még nincs kiválasztva heti gyakorló.
+   */
+  weeklyReminder?: boolean | null;
+  /**
    * A diákok, akiknek az eredményeit ez a szülő látja. A csoportokban a diák címe után írt szülői cím automatikusan ide kerül.
    */
   children?: (number | User)[] | null;
@@ -719,6 +797,26 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "flashcard-progress".
+ */
+export interface FlashcardProgress {
+  id: number;
+  user: number | User;
+  deck: number | FlashcardDeck;
+  cards:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -762,6 +860,14 @@ export interface PayloadLockedDocument {
         value: number | PracticeSet;
       } | null)
     | ({
+        relationTo: 'weekly-practice';
+        value: number | WeeklyPractice;
+      } | null)
+    | ({
+        relationTo: 'flashcard-decks';
+        value: number | FlashcardDeck;
+      } | null)
+    | ({
         relationTo: 'resources';
         value: number | Resource;
       } | null)
@@ -784,6 +890,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'results';
         value: number | Result;
+      } | null)
+    | ({
+        relationTo: 'flashcard-progress';
+        value: number | FlashcardProgress;
       } | null)
     | ({
         relationTo: 'users';
@@ -981,6 +1091,7 @@ export interface PracticeSetsSelect<T extends boolean = true> {
   title?: T;
   topic?: T;
   access?: T;
+  weekly?: T;
   intro?: T;
   items?:
     | T
@@ -991,6 +1102,43 @@ export interface PracticeSetsSelect<T extends boolean = true> {
         solution?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "weekly-practice_select".
+ */
+export interface WeeklyPracticeSelect<T extends boolean = true> {
+  weekStart?: T;
+  practiceSet?: T;
+  note?: T;
+  week?: T;
+  title?: T;
+  auto?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "flashcard-decks_select".
+ */
+export interface FlashcardDecksSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  cards?:
+    | T
+    | {
+        front?: T;
+        back?: T;
+        note?: T;
+        id?: T;
+      };
+  status?: T;
+  category?: T;
+  order?: T;
+  access?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1098,11 +1246,23 @@ export interface ResultsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "flashcard-progress_select".
+ */
+export interface FlashcardProgressSelect<T extends boolean = true> {
+  user?: T;
+  deck?: T;
+  cards?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  weeklyReminder?: T;
   children?: T;
   parents?: T;
   plan?: T;
@@ -1245,6 +1405,52 @@ export interface SiteText {
     offerRegister?: string | null;
     offerLogin?: string | null;
   };
+  plans?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    lead?: string | null;
+    free?: {
+      name?: string | null;
+      /**
+       * Pl. „49 lej / hónap”. Üresen: „Hamarosan” jelenik meg.
+       */
+      price?: string | null;
+      priceNote?: string | null;
+      lead?: string | null;
+      items?:
+        | {
+            text: string;
+            soon?: boolean | null;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * A regisztrációra visz.
+       */
+      button?: string | null;
+    };
+    full?: {
+      name?: string | null;
+      /**
+       * Pl. „49 lej / hónap”. Üresen: „Hamarosan” jelenik meg.
+       */
+      price?: string | null;
+      priceNote?: string | null;
+      lead?: string | null;
+      items?:
+        | {
+            text: string;
+            soon?: boolean | null;
+            id?: string | null;
+          }[]
+        | null;
+      /**
+       * Amíg nincs online fizetés, a gomb nem kattintható: írj ide pl. „Hamarosan”.
+       */
+      button?: string | null;
+    };
+    note?: string | null;
+  };
   pages?: {
     tests?: {
       eyebrow?: string | null;
@@ -1342,6 +1548,46 @@ export interface SiteTextsSelect<T extends boolean = true> {
             };
         offerRegister?: T;
         offerLogin?: T;
+      };
+  plans?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        free?:
+          | T
+          | {
+              name?: T;
+              price?: T;
+              priceNote?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    soon?: T;
+                    id?: T;
+                  };
+              button?: T;
+            };
+        full?:
+          | T
+          | {
+              name?: T;
+              price?: T;
+              priceNote?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    soon?: T;
+                    id?: T;
+                  };
+              button?: T;
+            };
+        note?: T;
       };
   pages?:
     | T
