@@ -12,6 +12,7 @@
     "make:templates": "tsx scripts/make-templates.ts",
     "check:template": "tsx scripts/check-template.ts",
     "verify:templates": "tsx scripts/verify-templates.ts",
+    "backup": "node --env-file=.env scripts/backup-db.mjs",
     "seed:flashcards": "tsx --env-file=.env scripts/seed-flashcards.ts",
     "test:answers": "tsx scripts/test-answers.ts",
     "seed": "tsx --env-file=.env scripts/seed.ts",

@@ -26,7 +26,16 @@ export const FlashcardDecks: CollectionConfig = {
   },
   defaultSort: "order",
   access: staffOnlyContent,
-  hooks: { ...revalidateHooks, beforeValidate: [ensureSlug] },
+  hooks: {
+    ...revalidateHooks,
+    beforeValidate: [ensureSlug],
+    // The students' progress on a deleted deck goes with it (progress.deck is required).
+    beforeDelete: [
+      async ({ id, req }) => {
+        await req.payload.delete({ collection: "flashcard-progress", where: { deck: { equals: id } }, overrideAccess: true, req });
+      },
+    ],
+  },
   fields: [
     helpPanel("help", [
       "Kártya eleje: amire a diáknak emlékeznie kell (pl. „A másodfokú egyenlet megoldóképlete”). Hátulja: a képlet. A megjegyzés (feltételek) a hátoldalon, a képlet alatt jelenik meg.",

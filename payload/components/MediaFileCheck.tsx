@@ -2,7 +2,7 @@
 import { useField } from "@payloadcms/ui";
 import { useEffect, useRef, useState } from "react";
 import { checkMediaBasics, checkVideoCodec, MAX_MEDIA_MB, MP4_LIKE, type MediaProblem } from "../../lib/media-rules";
-import { canConvertInBrowser, ConvertError, convertForWeb } from "../../lib/video-convert";
+import { canConvertInBrowser, ConvertError, convertForWeb, isOptimal } from "../../lib/video-convert";
 import { VideoUploadGuide } from "./VideoUploadGuide";
 
 /**
@@ -75,27 +75,45 @@ export function MediaFileCheck() {
       if (stale()) return;
       const problem = basic ?? codec;
 
-      if (problem) {
-        // Convert it here, so the teacher does not have to: H.264, 720p, within the size limit.
-        if (!canConvertInBrowser()) return reject(problem);
+      // Every video is made as small as possible (H.264, 720p, mono sound), unless it already is.
+      // Without in-browser conversion (e.g. Firefox) a playable file still goes up as it is.
+      const optimal = canConvertInBrowser() && !problem ? await isOptimal(value) : null;
+      if (stale()) return;
+      if (canConvertInBrowser() && (problem || optimal === false)) {
         setValue(null);
         setConverting(0);
         try {
           const out = await convertForWeb(value, (f) => !stale() && setConverting(f));
           if (stale()) return;
-          checked.current = out;
-          setValue(out);
-          setConverted(`H.264, 720p · ${(value.size / 1048576).toFixed(0)} MB → ${(out.size / 1048576).toFixed(0)} MB`);
+          // Rarely the original is already smaller: then keep it (if it was fine to begin with).
+          const keep = !problem && out.size >= value.size ? value : out;
+          checked.current = keep;
+          setValue(keep);
+          setConverted(
+            keep === out
+              ? `H.264, 720p · ${(value.size / 1048576).toFixed(1)} MB → ${(out.size / 1048576).toFixed(1)} MB`
+              : "a videó már eleve kicsi volt, változatlan maradt",
+          );
+          if (keep === value && MP4_LIKE.test(value.name)) {
+            const renamed = new File([value], value.name.replace(MP4_LIKE, ".mp4"), { type: "video/mp4", lastModified: value.lastModified });
+            checked.current = renamed;
+            setValue(renamed);
+          }
         } catch (err) {
           if (stale()) return;
-          // Too long even at low quality: say exactly that; otherwise the manual options.
+          // Too long even at low quality: say exactly that. A file that was fine goes up as it is.
           if (err instanceof ConvertError && !err.unsupported && /perces/.test(err.message)) reject({ title: err.message });
-          else reject(problem);
+          else if (problem) reject(problem);
+          else {
+            checked.current = value;
+            setValue(value);
+          }
         } finally {
           if (!stale()) setConverting(null);
         }
         return;
       }
+      if (problem) return reject(problem);
 
       // An H.264 .mov / .m4v (e.g. QuickTime's 720p export) is an MP4 inside: renamed, it plays everywhere.
       if (MP4_LIKE.test(value.name)) {
@@ -113,7 +131,7 @@ export function MediaFileCheck() {
       {converting !== null && (
         <div className="bm-convert" role="status" aria-live="polite">
           <p>
-            <strong>A videót átalakítjuk, hogy minden böngészőben lejátszható legyen… {Math.round(converting * 100)}%</strong>
+            <strong>A videót kisebbre és minden böngészőben lejátszhatóra alakítjuk… {Math.round(converting * 100)}%</strong>
           </p>
           <div className="bm-convert__bar">
             <div style={{ width: `${Math.round(converting * 100)}%` }} />
@@ -122,7 +140,7 @@ export function MediaFileCheck() {
         </div>
       )}
       {converted && converting === null && !problem && (
-        <p className="bm-convert bm-convert--done">✓ Átalakítva, most már mentheted. ({converted})</p>
+        <p className="bm-convert bm-convert--done">✓ Kész, most már mentheted. ({converted})</p>
       )}
       {problem ? (
         <div className="bm-file-check__error" role="alert">

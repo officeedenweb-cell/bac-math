@@ -3,6 +3,7 @@ import { staffOnlyContent } from "../access";
 import { accessField, topicField } from "../fields/access";
 import { helpPanel } from "../fields/help";
 import { mathField } from "../fields/math";
+import { deleteGuard, upcomingWeeklyPractice } from "../hooks/delete-guard";
 import { revalidateHooks } from "../hooks/revalidate";
 
 /** Gyakorló feladatsorok: a list of exercises; the result ("Eredmény") and the derivation ("Levezetés") are shown to students on click. */
@@ -16,7 +17,12 @@ export const PracticeSets: CollectionConfig = {
     description: "Gyakorló feladatok listája, témakörönként.",
   },
   access: staffOnlyContent,
-  hooks: revalidateHooks,
+  hooks: {
+    ...revalidateHooks,
+    beforeDelete: [
+      deleteGuard("A gyakorló feladatsor", "A Heti gyakorlónál válassz másik feladatsort ezekre a hetekre, utána törölheted.", [upcomingWeeklyPractice]),
+    ],
+  },
   fields: [
     helpPanel("help", [
       "A feladatsor a témakör oldalán, a „Gyakorló feladatok” részben jelenik meg. A diák a füzetében oldja meg, majd a „Megoldás megmutatása” gombbal ellenőrzi.",

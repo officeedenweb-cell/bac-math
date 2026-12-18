@@ -5,6 +5,7 @@ import { staffOnlyContent } from "../access";
 import { accessField } from "../fields/access";
 import { helpPanel } from "../fields/help";
 import { mathField } from "../fields/math";
+import { deleteGuard, usedBy } from "../hooks/delete-guard";
 import { revalidateHooks } from "../hooks/revalidate";
 
 /** Accepted answers: one per line. Each line must be machine-checkable (same parser as the student-side checker). Not needed for a proof. */
@@ -160,7 +161,15 @@ export const Tests: CollectionConfig = {
   },
   defaultSort: "number",
   access: staffOnlyContent,
-  hooks: { ...revalidateHooks, beforeChange: [defaultLabels] },
+  hooks: {
+    ...revalidateHooks,
+    beforeChange: [defaultLabels],
+    beforeDelete: [
+      deleteGuard("A próbatétel", "Vedd ki a csoport kiválasztott próbatételei közül, utána törölheted.", [
+        usedBy("csoport", "groups", (id) => ({ tests: { equals: id } }), (d) => String(d.name ?? d.id)),
+      ]),
+    ],
+  },
   fields: [
     helpPanel("help", [
       "Egy próbatétel = egy teljes érettségi tétel. A részeket (I., II., III.) a lenti fülekre kattintva éred el; amelyik rész még üres, azt a diák „hamarosan” jelzéssel látja.",

@@ -6,6 +6,7 @@ import { passwordResetEmail } from "../../lib/email/templates";
 import type { User } from "../../payload-types";
 import { isAdmin, isAdminField, isStaff, isStaffUser } from "../access";
 import { accessField } from "../fields/access";
+import { deleteGuard, testItemsWith, usedBy } from "../hooks/delete-guard";
 import { revalidateHooks } from "../hooks/revalidate";
 
 /**
@@ -60,6 +61,15 @@ export const Media: CollectionConfig = {
   },
   hooks: {
     beforeChange: [refuseUploadOnServer, checkUploadedFile],
+    beforeDelete: [
+      deleteGuard("A fájl", "Vedd ki (vagy cseréld másikra) ezeknél, utána törölheted.", [
+        usedBy("témakör videójaként", "topics", (id) => ({ video: { equals: id } }), (d) => String(d.label ?? d.title)),
+        testItemsWith("próbatétel-feladat megoldóvideójaként", "video"),
+        usedBy("segédanyagban", "resources", (id) => ({
+          or: ["file", "subjectHu", "subjectRo", "baremRo", "baremHu"].map((f) => ({ [f]: { equals: id } })),
+        })),
+      ]),
+    ],
     // Point to the static copy (/media/<file>) instead of Payload's file route,
     // so the deployed site serves it from the CDN.
     afterRead: [

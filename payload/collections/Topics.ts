@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 import { isTopicCode, nextTopicCode, normalizeTopicCode, TOPIC_CODE_HINT, topicCodeValue } from "../../lib/content/topic-code";
 import { isStaff } from "../access";
 import { accessField } from "../fields/access";
+import { deleteGuard, testItemsWith, usedBy } from "../hooks/delete-guard";
 import { revalidateHooks } from "../hooks/revalidate";
 
 export const slugify = (s: string) =>
@@ -56,6 +57,14 @@ export const Topics: CollectionConfig = {
         if (!data?.slug && data?.title) data.slug = slugify(String(data.title));
         return data;
       },
+    ],
+    beforeDelete: [
+      deleteGuard("A témakör", "Állítsd át őket egy másik témakörre (csoportnál: vedd ki a témakört), utána törölheted.", [
+        testItemsWith("próbatétel-feladat", "topic"),
+        usedBy("kvíz", "quizzes", (id) => ({ topic: { equals: id } })),
+        usedBy("gyakorló feladatsor", "practice-sets", (id) => ({ topic: { equals: id } })),
+        usedBy("csoport", "groups", (id) => ({ topics: { equals: id } }), (d) => String(d.name ?? d.title ?? d.id)),
+      ]),
     ],
     ...revalidateHooks,
   },

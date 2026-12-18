@@ -16,11 +16,12 @@ export function VideoUploadGuide({ open = false }: { open?: boolean }) {
           formátumban rögzít; ezt feltöltéskor át kell alakítani.)
         </li>
         <li>
-          <b>A jó fájl:</b> .mp4 formátum, H.264 kódolás, legfeljebb {MAX_MEDIA_MB} MB. A 720p felbontás bőven elég, a táblára írt matek is jól olvasható.
+          <b>Bármilyen videót feltölthetsz</b> (iPad, iPhone, .mov, .mp4). Átalakítás után legfeljebb {MAX_MEDIA_MB} MB lehet – egy 10–15
+          perces magyarázó videó is bőven belefér.
         </li>
         <li>
-          <b>Ha a videód nem ilyen</b> (pl. H.265 kódolású, .mov, vagy túl nagy): <b>semmi dolgod vele</b> – kiválasztás után itt automatikusan
-          átalakítjuk (pár perces videónál kb. egy perc, a százalékot látod). Ez Safariban, Chrome-ban és Edge-ben működik.
+          <b>Átalakítani nem kell:</b> kiválasztás után minden videót automatikusan a lehető legkisebbre alakítunk (H.264, 720p), hogy
+          a diákoknak gyorsan betöltsön – pár perces videónál kb. egy perc, a százalékot látod. Ez Safariban, Chrome-ban és Edge-ben működik.
           <details className="bm-guide__more">
             <summary>Firefoxot használsz, vagy nem sikerült az átalakítás?</summary>
             <ul>

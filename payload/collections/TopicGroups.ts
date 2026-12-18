@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { isStaff } from "../access";
+import { deleteGuard, usedBy } from "../hooks/delete-guard";
 import { revalidateHooks } from "../hooks/revalidate";
 import { slugify } from "./Topics";
 
@@ -26,6 +27,11 @@ export const TopicGroups: CollectionConfig = {
         if (data?.title && !data.slug) data.slug = slugify(String(data.title));
         return data;
       },
+    ],
+    beforeDelete: [
+      deleteGuard("A témakör-csoport", "Tedd át ezeket a témaköröket egy másik csoportba, utána törölheted.", [
+        usedBy("témakör", "topics", (id) => ({ group: { equals: id } })),
+      ]),
     ],
     ...revalidateHooks,
   },

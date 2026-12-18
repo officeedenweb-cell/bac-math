@@ -1,0 +1,47 @@
+# Daily backup of the live database (Supabase), kept 30 days as a workflow artifact.
+# The dump holds students' personal data, so it is encrypted with BACKUP_PASSWORD.
+#
+# Secrets (GitHub → Settings → Secrets and variables → Actions):
+#   DATABASE_URI_BACKUP  the Supabase connection string with port 5432 (session pooler)
+#   BACKUP_PASSWORD      a long password; keep it also somewhere safe (without it the backups cannot be opened)
+#
+# Download: GitHub → Actions → "Adatbázis-mentés" → a run → Artifacts.
+# Decrypt:  gpg -d adatbazis-….dump.gpg > adatbazis.dump   (asks for BACKUP_PASSWORD)
+# Restore:  see scripts/backup-db.mjs (overwrites the database – only when really needed).
+name: Adatbázis-mentés
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # every day 01:00 UTC (03:00–04:00 in Romania)
+  workflow_dispatch: # "Run workflow" button for a backup right now
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Dump and encrypt
+        env:
+          DB: ${{ secrets.DATABASE_URI_BACKUP }}
+          PASS: ${{ secrets.BACKUP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DB" ] || [ -z "$PASS" ]; then echo "Hiányzik a DATABASE_URI_BACKUP vagy a BACKUP_PASSWORD secret."; exit 1; fi
+          NAME="adatbazis-$(TZ=Europe/Bucharest date +%Y-%m-%d-%H%M).dump"
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          docker run --rm -e DB postgres:17-alpine sh -c 'pg_dump --format=custom --no-owner --no-privileges -d "$DB"' > "$NAME"
+          test -s "$NAME"
+          echo "$PASS" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 -o "$NAME.gpg" "$NAME"
+          rm "$NAME"
+          ls -lh "$NAME.gpg"
+
+      - name: Keep for 30 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}.gpg
+          retention-days: 30
+          if-no-files-found: error
